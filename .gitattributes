@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.jpg binary
+*.png binary
+public/licenses/Lucide-LICENSE.txt -text

@@ -1,0 +1,4 @@
+.next/
+.relay/
+out/
+package-lock.json
