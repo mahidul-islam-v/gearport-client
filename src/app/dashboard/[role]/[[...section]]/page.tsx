@@ -13,6 +13,7 @@ import {
   WorkspaceBooking,
   WorkspaceBookings,
 } from "@/components/workspace/bookings";
+import { DashboardHeading } from "@/components/workspace/dashboard-heading";
 import { WorkspaceFeedback } from "@/components/workspace/feedback";
 import { ListingForm } from "@/components/workspace/listing-form";
 import { WorkspaceOverview } from "@/components/workspace/overview";
@@ -165,7 +166,11 @@ export default async function Dashboard({
         </header>
         <AccountNotice />
         <div className="overview-panel-heading">
-          <h1 id="dashboard-heading" tabIndex={-1}>
+          <DashboardHeading
+            bookingPage={
+              rentals && !id ? bookingHref(role, bookingQuery) : undefined
+            }
+          >
             {id
               ? rentals
                 ? role === "customer"
@@ -181,7 +186,7 @@ export default async function Dashboard({
                 : role === "admin"
                   ? "Platform overview"
                   : "Overview"}
-          </h1>
+          </DashboardHeading>
           {!active && role === "owner" ? (
             <Link
               className="button button-primary"

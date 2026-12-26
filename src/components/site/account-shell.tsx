@@ -90,8 +90,8 @@ export function AccountShell({
             <div className="account-unavailable" role="status">
               <h2>
                 {login
-                  ? "Sign-in is coming soon"
-                  : "Registration is coming soon"}
+                  ? "Sign-in is temporarily unavailable"
+                  : "Registration is temporarily unavailable"}
               </h2>
               <p>
                 <Link href="/equipment">Browse equipment</Link>
