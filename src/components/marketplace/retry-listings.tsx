@@ -1,0 +1,19 @@
+"use client";
+
+import { useRouter } from "next/navigation";
+import { useTransition } from "react";
+
+export function RetryListings() {
+  const router = useRouter();
+  const [pending, startTransition] = useTransition();
+  return (
+    <button
+      className="button button-primary"
+      type="button"
+      disabled={pending}
+      onClick={() => startTransition(() => router.refresh())}
+    >
+      {pending ? "Trying again…" : "Try again"}
+    </button>
+  );
+}
