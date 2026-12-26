@@ -104,6 +104,251 @@
   margin: 0 8px 12px 0;
 }
 
+.workspace-actions,
+.workspace-pager,
+.workspace-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.workspace-toolbar,
+.workspace-pager {
+  justify-content: space-between;
+}
+
+.workspace-filters {
+  display: grid;
+  align-items: end;
+  gap: 12px;
+  flex: 1 1 460px;
+}
+
+.workspace-empty,
+.record-confirmation,
+.workspace-detail-copy,
+.listing-fields,
+.listing-photo,
+.listing-field-pair {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  min-width: 0;
+}
+
+.workspace-notice {
+  color: var(--success);
+  background: var(--success-bg);
+  border-radius: 10px;
+  margin-top: 16px;
+  padding: 12px 16px;
+  overflow-wrap: anywhere;
+}
+
+.workspace-table-scroll {
+  min-width: 0;
+}
+
+.workspace-table {
+  width: 100%;
+  text-align: start;
+}
+
+.workspace-table th,
+.workspace-table td {
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+
+.record-name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.record-name img {
+  flex: none;
+  border-radius: 8px;
+  height: 56px;
+  object-fit: contain;
+  background: var(--photo-surface);
+}
+
+.record-name > div {
+  min-width: 0;
+}
+
+.record-name small,
+.workspace-reference,
+.record-field-label {
+  display: block;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.workspace-rate {
+  font-weight: 700;
+}
+
+.workspace-order {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.listing-status {
+  display: inline-block;
+  justify-self: start;
+  background: var(--warning-bg);
+  color: var(--warning);
+  padding: 4px 9px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.listing-status[data-status="approved"] {
+  color: var(--success);
+  background: var(--success-bg);
+}
+
+.listing-status[data-status="rejected"] {
+  color: var(--error);
+  background: color-mix(in srgb, var(--surface) 91%, var(--error));
+}
+
+.record-confirmation p,
+.workspace-detail-copy,
+.workspace-detail-text p,
+.listing-form .field-error {
+  overflow-wrap: anywhere;
+}
+
+.button-danger {
+  background: var(--error);
+  border-color: var(--error);
+  color: var(--surface);
+}
+
+.workspace-detail-grid,
+.listing-form-grid {
+  display: grid;
+  gap: 24px;
+  min-width: 0;
+}
+
+.workspace-large-photo {
+  position: relative;
+  display: grid;
+  place-items: center;
+  align-self: start;
+  min-width: 0;
+  aspect-ratio: 4 / 3;
+  background: var(--photo-surface);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.workspace-large-photo p {
+  padding: 12px;
+  color: var(--navy);
+  text-align: center;
+}
+
+.workspace-large-photo img {
+  object-fit: contain;
+}
+
+.dashboard-panel .workspace-facts {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 135px), 1fr));
+  gap: 10px 18px;
+}
+
+.workspace-detail-text h3,
+.workspace-review-reason h3 {
+  font-weight: 700;
+}
+
+.workspace-detail-text p,
+.workspace-review-reason p {
+  white-space: pre-wrap;
+}
+
+.listing-location legend {
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.listing-photo-picker {
+  justify-self: start;
+}
+
+.listing-photo-picker :focus-visible + .button {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.listing-photo-picker :disabled + .button {
+  opacity: 0.52;
+}
+
+@media (max-width: 1279px) {
+  .workspace-table,
+  .workspace-table tbody,
+  .workspace-table tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .workspace-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .workspace-table tbody tr {
+    padding: 14px;
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+  }
+
+  .workspace-table td:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .record-field-label {
+    margin-bottom: 4px;
+  }
+}
+
+@media (min-width: 768px) {
+  .listing-field-pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .workspace-filters {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) auto;
+  }
+
+  .workspace-detail-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1279px) {
+  .workspace-table tbody tr {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .workspace-table td:first-child {
+    grid-column: 1 / -1;
+  }
+}
+
 @media (min-width: 1280px) {
   .dashboard-layout {
     display: grid;
@@ -128,5 +373,32 @@
 
   .dashboard-account {
     justify-content: flex-end;
+  }
+
+  .workspace-table-scroll {
+    overflow-x: auto;
+  }
+
+  .workspace-table {
+    min-width: 690px;
+    border-collapse: collapse;
+  }
+
+  .workspace-table th,
+  .workspace-table td {
+    border-bottom: 1px solid var(--rule);
+    padding: 12px 8px;
+  }
+
+  .workspace-table th {
+    background: var(--canvas);
+  }
+
+  .record-field-label {
+    display: none;
+  }
+
+  .listing-form-grid {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
   }
 }

@@ -21,8 +21,9 @@ export const clearRefinements = {
   rentalType: "",
   min: "",
   max: "",
-  available: false,
+  available: "",
   dates: { start: "", end: "" },
+  quantity: "",
 } as const;
 
 function activeFilters(
@@ -52,7 +53,15 @@ function activeFilters(
     filters.push({ label, reset: { min: "", max: "" } });
   }
   if (query.available)
-    filters.push({ label: "Available only", reset: { available: false } });
+    filters.push({
+      label: query.available === "1" ? "Available only" : "Unavailable only",
+      reset: { available: "" as const },
+    });
+  if (query.quantity)
+    filters.push({
+      label: `${query.quantity} units requested`,
+      reset: { quantity: "" },
+    });
   if (query.dates.start)
     filters.push({
       label: `${formatDate(query.dates.start)} – ${formatDate(query.dates.end)}`,
@@ -103,7 +112,7 @@ export function CatalogControls({
     { name: "Category", active: Boolean(query.category) },
     { name: "Rental type", active: Boolean(query.rentalType) },
     { name: "Price range", active: Boolean(query.min || query.max) },
-    { name: "Availability", active: query.available },
+    { name: "Availability", active: Boolean(query.available) },
   ];
 
   return (

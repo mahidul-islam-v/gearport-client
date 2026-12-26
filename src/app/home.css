@@ -302,6 +302,7 @@
 .recent-item-text {
   display: grid;
   gap: 5px;
+  overflow-wrap: anywhere;
 }
 .recent-item-text strong {
   font-size: 21px;

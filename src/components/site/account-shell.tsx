@@ -1,21 +1,48 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Suspense } from "react";
 
 import { Brand } from "./brand";
 import { AccountForm } from "./account-form";
 import { ThemeToggle } from "./theme";
 import { accountAvailability } from "@/lib/auth-server";
 import { accountHref } from "@/lib/return-path";
+import { marketplaceRequest } from "@/features/marketplace/api";
+import {
+  detailBackPath,
+  type Data,
+  type EquipmentSummary,
+  type Page,
+} from "@/features/marketplace/equipment";
+
+async function EquipmentReturnLabel({ destination }: { destination: string }) {
+  const [path, search] = destination.split("?", 2);
+  const id = path.slice("/equipment/".length);
+  const from = new URLSearchParams(search).get("from");
+  const context = from ? detailBackPath(from, id).split("#")[0] : "";
+  const results = context.startsWith("/equipment")
+    ? [
+        await marketplaceRequest<Page<EquipmentSummary>>(
+          `/api/${context.slice(1)}`,
+        ),
+      ]
+    : await Promise.all([
+        marketplaceRequest<Data<EquipmentSummary[]>>("/api/equipment/featured"),
+        marketplaceRequest<Data<EquipmentSummary[]>>("/api/equipment/recent"),
+      ]);
+  const item = results
+    .flatMap((result) => (result.ok ? result.value.data : []))
+    .find((item) => item.id === id);
+  return item ? <strong>{item.name}</strong> : "the equipment details";
+}
 
 export function AccountShell({
   mode,
   returnTo,
-  equipment,
   oauthError = false,
 }: {
   mode: "login" | "register";
   returnTo: string;
-  equipment?: string;
   oauthError?: boolean;
 }) {
   const login = mode === "login";
@@ -47,12 +74,12 @@ export function AccountShell({
           {returnTo ? (
             <p>
               {login ? "Sign in" : "Register"} to continue to{" "}
-              {equipment ? (
-                <strong>{equipment}</strong>
-              ) : returnTo.startsWith("/dashboard") ? (
+              {returnTo.startsWith("/dashboard") ? (
                 "your dashboard"
               ) : (
-                "the equipment details"
+                <Suspense fallback="the equipment details">
+                  <EquipmentReturnLabel destination={returnTo} />
+                </Suspense>
               )}
               .
             </p>

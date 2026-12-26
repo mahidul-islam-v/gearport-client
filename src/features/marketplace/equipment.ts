@@ -27,8 +27,9 @@ export type CatalogQuery = {
   rentalType: RentalType | "";
   min: string;
   max: string;
-  available: boolean;
+  available: "" | "0" | "1";
   dates: DateRange;
+  quantity: string;
   sort: keyof typeof sortOrders;
   page: number;
 };
@@ -41,6 +42,8 @@ export type EquipmentSummary = {
   area: string;
   city: string;
   image: EquipmentImage;
+  price: number;
+  currency: "BDT";
   dailyRate: number;
   rentalType: RentalType;
   available: boolean;
@@ -53,19 +56,23 @@ export type EquipmentDetail = EquipmentSummary & {
   owner: string;
   terms: string;
   units: number;
+  availableQuantity: number;
+  brand: string;
+  model: string;
+  description: string;
 };
 
-export type CatalogResult = {
-  items: readonly EquipmentSummary[];
-  total: number;
+export type Pagination = {
   page: number;
   pageSize: number;
-  source: "fixture" | "live";
+  totalItems: number;
+  totalPages: number;
 };
 
-export interface CatalogSource {
-  list(query: CatalogQuery): Promise<CatalogResult>;
-}
+export type Page<T> = { data: T[]; pagination: Pagination };
+export type Data<T> = { data: T };
+export const rentalUnits = { daily: "day", weekly: "week", monthly: "month" };
+export const equipmentIdPattern = /^(?:[a-f0-9]{24}|gp-[a-z0-9]{1,20})$/;
 
 export function categoryName(key: Category) {
   return categories.find((category) => category.key === key)?.name ?? key;
@@ -89,7 +96,30 @@ export function queryValue(value: ParamValue) {
 
 function priceParam(value: ParamValue) {
   const raw = queryValue(value);
-  return /^\d{1,7}$/.test(raw) ? String(Number(raw)) : "";
+  return /^\d{1,7}(?:\.\d{1,2})?$/.test(raw) ? String(Number(raw)) : "";
+}
+
+export function readPage(value: ParamValue) {
+  const raw = queryValue(value);
+  const page = Number(raw);
+  return /^\d{1,8}$/.test(raw) && page >= 1 && page <= 100_000 ? page : 1;
+}
+
+export function readRentalQuery(params: QueryParams) {
+  const dates = {
+    start: queryValue(params.start),
+    end: queryValue(params.end),
+  };
+  const days = inclusiveDays(dates);
+  const quantity = Number(queryValue(params.quantity));
+
+  return {
+    dates: days > 0 && days <= 366 ? dates : { start: "", end: "" },
+    quantity:
+      Number.isInteger(quantity) && quantity >= 1 && quantity <= 999
+        ? String(quantity)
+        : "",
+  };
 }
 
 export function readCatalogQuery(params: QueryParams): CatalogQuery {
@@ -100,13 +130,9 @@ export function readCatalogQuery(params: QueryParams): CatalogQuery {
     (rental) => rental === queryValue(params.rentalType),
   );
   const sort = queryValue(params.sort);
-  const page = Number(queryValue(params.page));
   const min = priceParam(params.min);
   const max = priceParam(params.max);
-  const dates = {
-    start: queryValue(params.start),
-    end: queryValue(params.end),
-  };
+  const available = queryValue(params.available);
 
   return {
     q: queryValue(params.q).slice(0, 120),
@@ -115,35 +141,64 @@ export function readCatalogQuery(params: QueryParams): CatalogQuery {
     rentalType: rentalType ?? "",
     min,
     max: min && max && Number(min) > Number(max) ? "" : max,
-    available: queryValue(params.available) === "1",
-    dates: inclusiveDays(dates) ? dates : { start: "", end: "" },
+    available: available === "1" || available === "0" ? available : "",
+    ...readRentalQuery(params),
     sort: sort === "price-asc" || sort === "price-desc" ? sort : "newest",
-    page: Number.isSafeInteger(page) && page > 0 ? page : 1,
+    page: readPage(params.page),
   };
 }
 
-export function catalogHref(query: Partial<CatalogQuery> = {}) {
+export function queryString(values: Record<string, string | undefined>) {
   const params = new URLSearchParams();
-  const values = {
+  for (const [key, value] of Object.entries(values)) {
+    if (value) params.set(key, value);
+  }
+  return params.size ? `?${params}` : "";
+}
+
+export function catalogHref(
+  query: Partial<CatalogQuery> = {},
+): `/equipment${string}` {
+  return `/equipment${queryString({
     q: query.q,
     location: query.location,
     category: query.category,
     rentalType: query.rentalType,
     min: query.min,
     max: query.max,
-    available: query.available ? "1" : "",
+    available: query.available,
     start: query.dates?.start,
     end: query.dates?.end,
+    quantity: query.quantity,
     sort: query.sort === "newest" ? "" : query.sort,
     page: query.page && query.page > 1 ? String(query.page) : "",
-  };
-
-  for (const [key, value] of Object.entries(values)) {
-    if (value) params.set(key, value);
-  }
-  return params.size ? `/equipment?${params}` : "/equipment";
+  })}`;
 }
 
-export function equipmentPath(id: string) {
-  return `/equipment/${encodeURIComponent(id)}`;
+export function equipmentPath(
+  id: string,
+  rental?: { dates: DateRange; quantity: string },
+  from?: string,
+) {
+  return `/equipment/${encodeURIComponent(id)}${queryString({
+    start: rental?.dates.start,
+    end: rental?.dates.end,
+    quantity: rental?.quantity,
+    from,
+  })}`;
+}
+
+export function detailBackPath(value: string, id: string) {
+  if (
+    value === "/dashboard/customer/favorites" ||
+    value.startsWith("/dashboard/customer/favorites?")
+  ) {
+    const query = new URLSearchParams(value.split("?")[1]);
+    const page = readPage(query.get("page") ?? undefined);
+    return `/dashboard/customer/favorites${queryString({ page: page > 1 ? String(page) : "" })}#record-${id}`;
+  }
+  if (value !== "/equipment" && !value.startsWith("/equipment?"))
+    return "/equipment";
+  const query = new URLSearchParams(value.split("?")[1]);
+  return `${catalogHref(readCatalogQuery(Object.fromEntries(query)))}#gear-${id}`;
 }

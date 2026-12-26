@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
+import { Suspense } from "react";
 
 import { AccountNotice } from "@/components/site/account-notice";
 import { LogoutButton } from "@/components/site/account-links";
@@ -8,6 +9,24 @@ import { Brand } from "@/components/site/brand";
 import { DashboardNav } from "@/components/site/dashboard-nav";
 import { PublicShell } from "@/components/site/site-chrome";
 import { ThemeToggle } from "@/components/site/theme";
+import { WorkspaceFeedback } from "@/components/workspace/feedback";
+import { ListingForm } from "@/components/workspace/listing-form";
+import {
+  WorkspaceFavorites,
+  WorkspaceListing,
+  WorkspaceListings,
+} from "@/components/workspace/listings";
+import { publicUploadOrigin } from "@/features/marketplace/api";
+import {
+  equipmentIdPattern,
+  queryString,
+  readPage,
+  type QueryParams,
+} from "@/features/marketplace/equipment";
+import {
+  listingHref,
+  readListingQuery,
+} from "@/features/marketplace/workspace";
 import { readAccountProfile } from "@/lib/account-profile";
 import { readSession } from "@/lib/auth-server";
 import { dashboardHref, isRole, roleLabel, type Role } from "@/lib/identity";
@@ -40,21 +59,45 @@ const links: Record<Role, readonly { section: string; label: string }[]> = {
 
 export default async function Dashboard({
   params,
+  searchParams,
 }: {
   params: Promise<{ role: string; section?: string[] }>;
+  searchParams: Promise<QueryParams>;
 }) {
-  const [{ role, section = [] }, session] = await Promise.all([
+  const [{ role, section = [] }, query, session] = await Promise.all([
     params,
+    searchParams,
     readSession(),
   ]);
-  if (!isRole(role) || section.length > 1) notFound();
+  if (!isRole(role) || section.length > 3) notFound();
   const active = section[0] ?? "";
+  const id = section[1];
+  const edit = section[2] === "edit";
   const entry = links[role].find((link) => link.section === active);
   if (!entry) notFound();
+  if (
+    id &&
+    (active !== "equipment" ||
+      role === "customer" ||
+      !equipmentIdPattern.test(id) ||
+      (section.length === 3 && !edit))
+  )
+    notFound();
 
   const path = dashboardHref(role);
-  if (!session)
-    redirect(accountHref("login", active ? `${path}/${active}` : path));
+  const listings = readListingQuery(query);
+  const favoritesPage = readPage(query.page);
+  if (!session) {
+    const destination =
+      active === "equipment" && role !== "customer"
+        ? listingHref(role, listings, id, edit)
+        : active === "favorites"
+          ? `${path}/favorites${queryString({ page: favoritesPage > 1 ? String(favoritesPage) : "" })}`
+          : active
+            ? `${path}/${active}`
+            : path;
+    redirect(accountHref("login", destination));
+  }
   if (session.user.role !== role) {
     return (
       <PublicShell>
@@ -94,13 +137,20 @@ export default async function Dashboard({
           <LogoutButton className="button button-secondary" />
         </header>
         <AccountNotice />
-        <h1>
-          {active
-            ? entry.label
-            : role === "admin"
-              ? "Platform overview"
-              : "Overview"}
+        <h1 id="dashboard-heading" tabIndex={-1}>
+          {id
+            ? edit
+              ? "Edit equipment"
+              : role === "admin"
+                ? "Review listing"
+                : "Listing details"
+            : active
+              ? entry.label
+              : role === "admin"
+                ? "Platform overview"
+                : "Overview"}
         </h1>
+        <WorkspaceFeedback />
         {active === "profile" ? (
           <section className="dashboard-panel" aria-label="Account details">
             {profile ? (
@@ -124,12 +174,73 @@ export default async function Dashboard({
               </p>
             )}
           </section>
+        ) : active === "equipment" && role !== "customer" ? (
+          <Suspense
+            fallback={
+              <p className="dashboard-panel" role="status">
+                Loading equipment…
+              </p>
+            }
+          >
+            {id ? (
+              <WorkspaceListing
+                role={role}
+                id={id}
+                query={listings}
+                edit={edit}
+              />
+            ) : (
+              <WorkspaceListings role={role} query={listings} />
+            )}
+          </Suspense>
+        ) : active === "add-equipment" && role === "owner" ? (
+          <ListingForm
+            role={role}
+            owner={session.user.name}
+            uploadOrigin={publicUploadOrigin()}
+            back={`${path}/equipment`}
+          />
+        ) : active === "favorites" && role === "customer" ? (
+          <Suspense
+            fallback={
+              <p className="dashboard-panel" role="status">
+                Loading favorites…
+              </p>
+            }
+          >
+            <WorkspaceFavorites page={favoritesPage} />
+          </Suspense>
         ) : !active ? (
           <section className="dashboard-panel" aria-label="Workspace">
             <h2>{roleLabel[role]} workspace</h2>
-            <Link className="button button-secondary" href="/equipment">
-              Browse equipment
-            </Link>
+            <div className="workspace-actions">
+              <Link className="button button-secondary" href="/equipment">
+                Browse equipment
+              </Link>
+              {role === "customer" ? (
+                <Link
+                  className="button button-secondary"
+                  href={`${path}/favorites`}
+                >
+                  View favorites
+                </Link>
+              ) : (
+                <Link
+                  className="button button-secondary"
+                  href={`${path}/equipment`}
+                >
+                  {role === "owner" ? "Manage equipment" : "All equipment"}
+                </Link>
+              )}
+              {role === "owner" ? (
+                <Link
+                  className="button button-primary"
+                  href={`${path}/add-equipment`}
+                >
+                  Add equipment
+                </Link>
+              ) : null}
+            </div>
           </section>
         ) : null}
       </main>

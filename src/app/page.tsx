@@ -9,21 +9,25 @@ import {
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { Suspense } from "react";
 
 import { EquipmentCard } from "@/components/marketplace/equipment-card";
 import { GearSearch } from "@/components/marketplace/gear-search";
 import { Reveal, RevealScope } from "@/components/marketplace/reveal";
+import { RetryListings } from "@/components/marketplace/retry-listings";
 import { SiteFooter, SiteHeader } from "@/components/site/site-chrome";
 import {
-  bdt,
   catalogHref,
   categories,
+  bdt,
   equipmentPath,
+  rentalUnits,
+  type Data,
+  type EquipmentSummary,
 } from "@/features/marketplace/equipment";
-import {
-  featuredEquipment,
-  recentEquipment,
-} from "@/features/marketplace/fixtures";
+import { marketplaceRequest } from "@/features/marketplace/api";
+
+export const dynamic = "force-dynamic";
 
 const popular = [
   { label: "Cameras", href: catalogHref({ category: "photography" }) },
@@ -81,6 +85,58 @@ function AllEquipment() {
       All equipment <ArrowUpRight aria-hidden="true" />
     </Link>
   );
+}
+
+async function HomeListings({ kind }: { kind: "featured" | "recent" }) {
+  const result = await marketplaceRequest<Data<EquipmentSummary[]>>(
+    `/api/equipment/${kind}`,
+  );
+  if (!result.ok)
+    return (
+      <div className="home-listing-state">
+        <p role="status">
+          {kind === "featured"
+            ? "Featured equipment"
+            : "Recently added equipment"}{" "}
+          is temporarily unavailable.
+        </p>
+        <RetryListings />
+      </div>
+    );
+  if (!result.value.data.length)
+    return <p role="status">No listings to show yet.</p>;
+
+  if (kind === "featured")
+    return (
+      <div className="equipment-grid">
+        {result.value.data.map((item) => (
+          <Reveal key={item.id}>
+            <EquipmentCard item={item} variant="home" />
+          </Reveal>
+        ))}
+      </div>
+    );
+
+  return result.value.data.map((item) => (
+    <Link
+      key={item.id}
+      className="recent-item"
+      href={equipmentPath(item.id)}
+      prefetch={false}
+    >
+      <Image src={item.image.src} alt="" width={104} height={104} />
+      <span className="recent-item-text">
+        <strong>{item.name}</strong>
+        <span>{bdt(item.dailyRate)} / day</span>
+        {item.rentalType !== "daily" ? (
+          <span>
+            {bdt(item.price)} / {rentalUnits[item.rentalType]}
+          </span>
+        ) : null}
+      </span>
+      <ArrowUpRight aria-hidden="true" />
+    </Link>
+  ));
 }
 
 export default function Home() {
@@ -163,19 +219,14 @@ export default function Home() {
               aria-labelledby="featured-title"
             >
               <div className="section-heading">
-                <div>
-                  <h2 id="featured-title">Featured equipment</h2>
-                  <p className="section-note">Sample listings</p>
-                </div>
+                <h2 id="featured-title">Featured equipment</h2>
                 <AllEquipment />
               </div>
-              <div className="equipment-grid">
-                {featuredEquipment.map((item) => (
-                  <Reveal key={item.id}>
-                    <EquipmentCard item={item} variant="home" />
-                  </Reveal>
-                ))}
-              </div>
+              <Suspense
+                fallback={<p role="status">Loading featured equipment…</p>}
+              >
+                <HomeListings kind="featured" />
+              </Suspense>
             </section>
 
             <section
@@ -243,25 +294,13 @@ export default function Home() {
 
               <section className="recent" aria-labelledby="recent-title">
                 <h3 id="recent-title">Recently added</h3>
-                {recentEquipment.map((item) => (
-                  <Link
-                    key={item.id}
-                    className="recent-item"
-                    href={equipmentPath(item.id)}
-                  >
-                    <Image
-                      src={item.image.src}
-                      alt=""
-                      width={104}
-                      height={104}
-                    />
-                    <span className="recent-item-text">
-                      <strong>{item.name}</strong>
-                      <span>{bdt(item.dailyRate)} / day</span>
-                    </span>
-                    <ArrowUpRight aria-hidden="true" />
-                  </Link>
-                ))}
+                <Suspense
+                  fallback={
+                    <p role="status">Loading recently added equipment…</p>
+                  }
+                >
+                  <HomeListings kind="recent" />
+                </Suspense>
               </section>
             </section>
           </main>

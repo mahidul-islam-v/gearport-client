@@ -58,7 +58,12 @@ export function FilterDialog({
               rentalTypes.find((type) => type === data.get("rentalType")) ?? "",
             min,
             max,
-            available: data.get("available") === "on",
+            available:
+              data.get("available") === "on"
+                ? "1"
+                : query.available === "0"
+                  ? "0"
+                  : "",
           });
         }}
       >
@@ -89,7 +94,8 @@ export function FilterDialog({
             Min BDT / day
             <input
               type="number"
-              inputMode="numeric"
+              inputMode="decimal"
+              step="0.01"
               min={0}
               max={9999999}
               name="min"
@@ -101,7 +107,8 @@ export function FilterDialog({
             <input
               ref={maxField}
               type="number"
-              inputMode="numeric"
+              inputMode="decimal"
+              step="0.01"
               min={0}
               max={9999999}
               name="max"
@@ -120,7 +127,7 @@ export function FilterDialog({
           <input
             type="checkbox"
             name="available"
-            defaultChecked={query.available}
+            defaultChecked={query.available === "1"}
           />{" "}
           Available only
         </label>

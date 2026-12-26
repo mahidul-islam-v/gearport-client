@@ -132,6 +132,11 @@ export function DateDialog({
       lastInput.current?.focus();
       return;
     }
+    if (length > 366) {
+      setError("Choose a range of 366 days or fewer.");
+      lastInput.current?.focus();
+      return;
+    }
     if (unavailable.some((date) => date >= draft.start && date <= draft.end)) {
       setError(
         "Some dates in this range are unavailable. Choose a different range.",

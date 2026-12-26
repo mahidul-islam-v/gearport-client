@@ -7,7 +7,6 @@ import {
   readCatalogQuery,
   type QueryParams,
 } from "@/features/marketplace/equipment";
-import { fixtureCatalog } from "@/features/marketplace/fixtures";
 import { CatalogScreen } from "./catalog-screen";
 
 export const metadata: Metadata = { title: "All equipment" };
@@ -22,7 +21,7 @@ export default async function EquipmentCatalog({
   return (
     <CatalogScreen query={query}>
       <Suspense fallback={<CatalogSkeleton />}>
-        <CatalogResults source={fixtureCatalog} query={query} />
+        <CatalogResults query={query} />
       </Suspense>
     </CatalogScreen>
   );

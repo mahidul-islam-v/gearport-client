@@ -61,6 +61,7 @@
   flex-direction: column;
   min-width: 0;
   height: 100%;
+  overflow-wrap: anywhere;
 }
 
 .gear-card-photo {
@@ -149,6 +150,7 @@
 }
 
 .gear-card-meta svg {
+  flex: none;
   width: 17px;
   height: 17px;
 }
@@ -212,6 +214,7 @@
 }
 .theme-labelled {
   display: none;
+  transition-property: transform;
 }
 .catalog-dates-wide,
 .named-filter {
@@ -295,8 +298,20 @@
   margin-bottom: 28px;
 }
 
-.catalog-fixture {
-  font-size: 14px;
+.gear-period {
+  display: block;
+  color: var(--muted);
+}
+
+.detail-favorite-box {
+  order: 4;
+  scroll-margin-block: 24px 100px;
+}
+
+.home-listing-state {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
 }
 .catalog-results .equipment-grid {
   row-gap: 48px;
@@ -510,6 +525,7 @@
 
 .detail {
   padding-block: 32px 58px;
+  overflow-wrap: anywhere;
 }
 .detail-breadcrumb {
   display: flex;
@@ -537,6 +553,7 @@
 .detail-grid,
 .detail-facts {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 24px;
 }
 .detail-gallery {
@@ -614,8 +631,10 @@
   display: flex;
   align-items: center;
   gap: 8px;
+  min-width: 0;
 }
 .detail-location svg {
+  flex: none;
   width: 20px;
   height: 20px;
 }
@@ -669,6 +688,7 @@
 }
 .detail-owner span {
   display: grid;
+  flex: none;
   place-items: center;
   width: 54px;
   height: 54px;

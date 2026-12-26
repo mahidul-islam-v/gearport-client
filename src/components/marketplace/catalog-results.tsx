@@ -1,50 +1,71 @@
+import Link from "next/link";
+
+import { marketplaceRequest } from "@/features/marketplace/api";
 import {
+  catalogHref,
+  equipmentPath,
   type CatalogQuery,
-  type CatalogSource,
+  type EquipmentSummary,
+  type Page,
 } from "@/features/marketplace/equipment";
+import { readSession } from "@/lib/auth-server";
 
 import { CatalogPager } from "./catalog-pager";
 import { CatalogFailure, EmptyCatalog } from "./catalog-states";
 import { EquipmentCard } from "./equipment-card";
 
-export async function CatalogResults({
-  source,
-  query,
-}: {
-  source: CatalogSource;
-  query: CatalogQuery;
-}) {
-  const result = await source.list(query).catch(() => null);
+export async function CatalogResults({ query }: { query: CatalogQuery }) {
+  const path = catalogHref(query);
+  const [result, session] = await Promise.all([
+    marketplaceRequest<Page<EquipmentSummary>>(`/api${path}`),
+    readSession(),
+  ]);
+  const { data, pagination } = result.ok
+    ? result.value
+    : { data: [], pagination: null };
+  const total = pagination?.totalItems ?? 0;
 
   return (
     <section className="catalog-results" aria-labelledby="catalog-results">
       <h2 id="catalog-results" tabIndex={-1} className="catalog-count">
         <span role="status">
-          {result?.total
-            ? `Showing ${(result.page - 1) * result.pageSize + 1}–${Math.min(result.page * result.pageSize, result.total)} of ${result.total} ${result.total === 1 ? "listing" : "listings"}`
-            : result
-              ? "Showing 0 listings"
-              : "Equipment results"}
+          {pagination
+            ? data.length
+              ? `Showing ${(pagination.page - 1) * pagination.pageSize + 1}–${Math.min(pagination.page * pagination.pageSize, total)} of ${total} ${total === 1 ? "listing" : "listings"}`
+              : `Showing 0 of ${total} ${total === 1 ? "listing" : "listings"}`
+            : "Equipment results"}
           {query.q ? <> for “{query.q}”</> : null}
         </span>
-        {result?.source === "fixture" ? (
-          <span className="catalog-fixture">Sample listings</span>
-        ) : null}
       </h2>
-      {result ? (
-        result.total ? (
+      {pagination ? (
+        data.length ? (
           <>
             <div className="equipment-grid">
-              {result.items.map((item) => (
-                <EquipmentCard key={item.id} item={item} />
+              {data.map((item) => (
+                <EquipmentCard
+                  key={item.id}
+                  item={item}
+                  destination={equipmentPath(item.id, query, path)}
+                  account={session?.user.role ?? "guest"}
+                />
               ))}
             </div>
             <CatalogPager
               query={query}
-              current={result.page}
-              count={Math.ceil(result.total / result.pageSize)}
+              current={pagination.page}
+              count={pagination.totalPages}
             />
           </>
+        ) : total ? (
+          <div className="recovery catalog-recovery">
+            <h3>This results page is empty</h3>
+            <Link
+              className="button button-primary"
+              href={catalogHref({ ...query, page: pagination.totalPages })}
+            >
+              Go to page {pagination.totalPages}
+            </Link>
+          </div>
         ) : (
           <EmptyCatalog query={query} />
         )

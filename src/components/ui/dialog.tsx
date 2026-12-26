@@ -15,6 +15,8 @@ type DialogProps = {
   trigger: RefObject<HTMLElement | null>;
   children: ReactNode;
   variant?: "menu" | "dates" | "filters" | "center";
+  initialFocus?: RefObject<HTMLElement | null>;
+  dismissible?: boolean;
 };
 
 export function Dialog({
@@ -23,6 +25,8 @@ export function Dialog({
   trigger,
   children,
   variant = "center",
+  initialFocus,
+  dismissible = true,
 }: DialogProps) {
   const titleId = useId();
   const dialog = useRef<HTMLDialogElement>(null);
@@ -67,23 +71,26 @@ export function Dialog({
 
     panel.showModal();
     position();
-    heading.current?.focus({ preventScroll: true });
+    (initialFocus?.current ?? heading.current)?.focus({ preventScroll: true });
     window.addEventListener("resize", position);
     return () => {
       window.removeEventListener("resize", position);
       if (panel.open) panel.close();
       if (anchor?.isConnected) anchor.focus({ preventScroll: true });
     };
-  }, [trigger, variant]);
+  }, [initialFocus, trigger, variant]);
 
   return (
     <dialog
       ref={dialog}
       className={`dialog dialog-${variant}`}
       aria-labelledby={titleId}
+      onCancel={(event) => {
+        if (!dismissible) event.preventDefault();
+      }}
       onClose={onClose}
       onClick={(event) => {
-        if (event.target !== event.currentTarget) return;
+        if (!dismissible || event.target !== event.currentTarget) return;
         const bounds = event.currentTarget.getBoundingClientRect();
         if (
           event.clientX < bounds.left ||
@@ -102,6 +109,7 @@ export function Dialog({
           className="icon-button"
           type="button"
           aria-label={`Close ${title.toLowerCase()}`}
+          disabled={!dismissible}
           onClick={onClose}
         >
           <X aria-hidden="true" />

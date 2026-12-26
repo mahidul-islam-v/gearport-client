@@ -8,8 +8,10 @@ import {
   categoryName,
   equipmentPath,
   locationLabel,
+  rentalUnits,
   type EquipmentSummary,
 } from "@/features/marketplace/equipment";
+import type { Role } from "@/lib/identity";
 
 export const cardsImageSizes =
   "(min-width: 1440px) 416px, (min-width: 1280px) 30vw, (min-width: 768px) 47vw, 92vw";
@@ -30,15 +32,21 @@ export function Availability({ available }: { available: boolean }) {
 export function EquipmentCard({
   item,
   variant = "catalog",
+  destination = equipmentPath(item.id),
+  account = "guest",
 }: {
   item: EquipmentSummary;
   variant?: "home" | "catalog";
+  destination?: string;
+  account?: Role | "guest";
 }) {
   const home = variant === "home";
-  const destination = equipmentPath(item.id);
 
   return (
-    <article className={`gear-card gear-card-${variant}`}>
+    <article
+      id={home ? undefined : `gear-${item.id}`}
+      className={`gear-card gear-card-${variant}`}
+    >
       <div className="gear-card-photo">
         <Image
           src={item.image.src}
@@ -47,15 +55,24 @@ export function EquipmentCard({
           sizes={cardsImageSizes}
         />
         <Availability available={item.available} />
-        {home ? null : (
+        {!home && (account === "guest" || account === "customer") ? (
           <Link
             className="icon-button photo-action"
-            href={accountHref("login", destination)}
-            aria-label={`Log in to save ${item.name} to favorites`}
+            href={
+              account === "guest"
+                ? accountHref("login", destination)
+                : `${destination}#equipment-favorite`
+            }
+            aria-label={
+              account === "guest"
+                ? `Log in to save ${item.name} to favorites`
+                : `Manage ${item.name} in favorites`
+            }
+            prefetch={false}
           >
             <Heart aria-hidden="true" />
           </Link>
-        )}
+        ) : null}
       </div>
       <p className="gear-card-meta">
         {home ? (
@@ -71,10 +88,16 @@ export function EquipmentCard({
       <div className="gear-card-actions">
         <p className="gear-price">
           <strong>{bdt(item.dailyRate)}</strong> <span>/ day</span>
+          {item.rentalType !== "daily" ? (
+            <small className="gear-period">
+              {bdt(item.price)} / {rentalUnits[item.rentalType]}
+            </small>
+          ) : null}
         </p>
         <Link
           className="text-link"
           href={destination}
+          prefetch={false}
           aria-label={`View details for ${item.name}`}
         >
           View details <ArrowUpRight aria-hidden="true" />
