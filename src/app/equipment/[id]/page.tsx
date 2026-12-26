@@ -17,6 +17,11 @@ import {
   type EquipmentDetail as EquipmentDetailData,
   type QueryParams,
 } from "@/features/marketplace/equipment";
+import {
+  isClosed,
+  recordIdPattern,
+  type Checkout,
+} from "@/features/transactions/booking";
 import { readSession } from "@/lib/auth-server";
 import { businessToday } from "@/lib/dates";
 import { accountHref } from "@/lib/return-path";
@@ -39,21 +44,37 @@ export default async function PrivateEquipmentPage({
   const catalogPath = detailBackPath(source, id);
   const from = source ? catalogPath.split("#")[0] : undefined;
   const path = equipmentPath(id, rental, from);
+  const reviewId = queryValue(query.review);
+  const validReview = recordIdPattern.test(reviewId);
 
-  if (!session) redirect(accountHref("login", path));
+  if (!session)
+    redirect(
+      accountHref(
+        "login",
+        validReview
+          ? `${path}${path.includes("?") ? "&" : "?"}review=${reviewId}`
+          : path,
+      ),
+    );
   const customer = session.user.role === "customer";
+  const canReview = customer && validReview;
   const querySuffix = queryString({
     start: rental.dates.start,
     end: rental.dates.end,
     quantity: rental.quantity,
   });
-  const [detail, favorite] = await Promise.all([
+  const [detail, favorite, saved] = await Promise.all([
     privateMarketplaceRequest<Data<EquipmentDetailData>>(
       `/api/equipment/${id}${querySuffix}`,
     ),
     customer
       ? privateMarketplaceRequest<Data<{ saved: boolean }>>(
           `/api/customer/favorites/${id}`,
+        )
+      : null,
+    canReview
+      ? privateMarketplaceRequest<Data<Checkout>>(
+          `/api/customer/checkout/${reviewId}`,
         )
       : null,
   ]);
@@ -84,17 +105,30 @@ export default async function PrivateEquipmentPage({
     );
   }
 
+  const checkout = saved?.ok ? saved.value.data : undefined;
+  const review =
+    checkout && checkout.equipment.id === id && isClosed(checkout)
+      ? {
+          start: checkout.start,
+          end: checkout.end,
+          quantity: String(checkout.quantity),
+          contactNumber: checkout.contactNumber,
+          deliveryAddress: checkout.deliveryAddress,
+          notes: checkout.notes,
+        }
+      : undefined;
   return (
     <PublicShell page="equipment">
       <AccountNotice />
       <EquipmentDetail
-        key={id}
+        key={`${id}:${review ? reviewId : ""}`}
         item={detail.value.data}
         earliest={businessToday()}
         customer={customer}
         rental={rental}
         from={from}
         catalogPath={catalogPath}
+        review={review}
         favorite={
           favorite?.ok
             ? { ok: true, value: favorite.value.data.saved }

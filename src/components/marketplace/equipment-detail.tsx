@@ -22,6 +22,7 @@ import {
   type EquipmentDetail as EquipmentDetailData,
 } from "@/features/marketplace/equipment";
 import type { MarketplaceResult } from "@/features/marketplace/response";
+import type { BookingDraft } from "@/features/transactions/booking";
 import {
   formatDate,
   formatDuration,
@@ -29,6 +30,7 @@ import {
   type DateRange,
 } from "@/lib/dates";
 import { DateDialog } from "./date-dialog";
+import { BookingDialog } from "./booking-dialog";
 import { Availability } from "./equipment-card";
 import { FavoriteButton } from "./favorite-button";
 
@@ -40,6 +42,7 @@ export function EquipmentDetail({
   customer,
   rental,
   from,
+  review,
 }: {
   item: EquipmentDetailData;
   earliest: string;
@@ -48,12 +51,15 @@ export function EquipmentDetail({
   customer: boolean;
   rental: { dates: DateRange; quantity: string };
   from?: string;
+  review?: BookingDraft;
 }) {
   const router = useRouter();
   const [checking, startTransition] = useTransition();
   const [photo, setPhoto] = useState(0);
   const [showDates, setShowDates] = useState(false);
   const dateTrigger = useRef<HTMLButtonElement>(null);
+  const [showBooking, setShowBooking] = useState(Boolean(review));
+  const bookingTrigger = useRef<HTMLButtonElement>(null);
   const gallery = item.gallery.length ? item.gallery : [item.image];
   const current = gallery[photo] ?? gallery[0];
   const { dates } = rental;
@@ -156,27 +162,19 @@ export function EquipmentDetail({
               <strong>{bdt(item.dailyRate)}</strong> <span>/ day</span>
             </div>
             <button
-              ref={dateTrigger}
+              ref={bookingTrigger}
               className="button button-primary detail-book"
               type="button"
               aria-disabled={checking || undefined}
               disabled={!customer}
               aria-haspopup="dialog"
-              aria-expanded={showDates}
+              aria-expanded={showBooking}
               onClick={() => {
-                if (!checking) setShowDates(true);
+                if (!checking) setShowBooking(true);
               }}
             >
-              {length
-                ? "Change dates"
-                : item.available
-                  ? "Book now"
-                  : "Check dates"}
-              {length ? (
-                <CalendarDays aria-hidden="true" />
-              ) : (
-                <ArrowRight aria-hidden="true" />
-              )}
+              Book now
+              <ArrowRight aria-hidden="true" />
             </button>
           </div>
           <p className="detail-estimates">
@@ -201,7 +199,7 @@ export function EquipmentDetail({
           <p className="detail-note">
             {!customer
               ? "Booking and favorites are available in Customer accounts."
-              : "You can check availability for your dates. Checkout is coming soon."}
+              : "You’ll review availability and the total before paying."}
           </p>
           {length ? (
             <div className="rental-estimate" role="status">
@@ -217,6 +215,22 @@ export function EquipmentDetail({
                 <p>Choose another range to check availability.</p>
               ) : null}
             </div>
+          ) : null}
+          {customer ? (
+            <button
+              ref={dateTrigger}
+              className="button button-secondary detail-dates"
+              type="button"
+              aria-haspopup="dialog"
+              aria-expanded={showDates}
+              aria-disabled={checking || undefined}
+              onClick={() => {
+                if (!checking) setShowDates(true);
+              }}
+            >
+              {length ? "Change dates" : "Check dates"}
+              <CalendarDays aria-hidden="true" />
+            </button>
           ) : null}
         </div>
       </div>
@@ -254,6 +268,25 @@ export function EquipmentDetail({
               ),
             );
           }}
+        />
+      ) : null}
+      {customer ? (
+        <BookingDialog
+          key={`${dates.start}:${dates.end}:${rental.quantity}`}
+          item={item}
+          earliest={earliest}
+          trigger={bookingTrigger}
+          initial={
+            review ?? {
+              ...dates,
+              quantity: rental.quantity || "1",
+              contactNumber: "",
+              deliveryAddress: "",
+              notes: "",
+            }
+          }
+          open={showBooking}
+          onClose={() => setShowBooking(false)}
         />
       ) : null}
     </article>

@@ -45,10 +45,12 @@ export function WorkspaceTable({
   label,
   columns,
   rows,
+  sort,
 }: {
   label: string;
   columns: string[];
   rows: { id: string; cells: ReactNode[] }[];
+  sort?: { column: string; direction: "ascending" | "descending" };
 }) {
   return (
     <div
@@ -61,15 +63,25 @@ export function WorkspaceTable({
         <thead role="rowgroup">
           <tr role="row">
             {columns.map((label) => (
-              <th key={label} role="columnheader" scope="col">
+              <th
+                key={label}
+                role="columnheader"
+                scope="col"
+                aria-sort={sort?.column === label ? sort.direction : undefined}
+              >
                 {label}
+                {sort?.column === label && (
+                  <span aria-hidden="true">
+                    {sort.direction === "descending" ? " ↓" : " ↑"}
+                  </span>
+                )}
               </th>
             ))}
           </tr>
         </thead>
         <tbody role="rowgroup">
           {rows.map(({ id, cells }) => (
-            <tr role="row" key={id} id={`record-${id}`}>
+            <tr role="row" key={id} id={`record-${id}`} tabIndex={-1}>
               {cells.map((cell, index) => (
                 <td role="cell" key={columns[index]}>
                   <span className="record-field-label" aria-hidden="true">

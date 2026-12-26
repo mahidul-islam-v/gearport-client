@@ -1,0 +1,359 @@
+.detail-dates {
+  margin-top: 12px;
+}
+
+.dialog-booking {
+  width: min(calc(100% - 32px), 850px);
+  padding: 0;
+  overflow: hidden;
+}
+
+.dialog-booking[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.dialog-booking .dialog-heading {
+  flex: none;
+  border-bottom: 1px solid var(--rule);
+}
+
+.booking-form {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.booking-scroll {
+  overflow: auto;
+  overscroll-behavior: contain;
+  scroll-padding-block: 16px;
+  padding: 18px 20px;
+}
+
+.booking-grid,
+.booking-fields,
+.booking-dates,
+.booking-summary,
+.booking-record-grid,
+.booking-record {
+  display: grid;
+  align-content: start;
+  gap: 16px;
+  min-width: 0;
+}
+
+.booking-fields {
+  margin: 0;
+  border: 0;
+  padding: 0;
+}
+
+.booking-date-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.booking-date-note p,
+.booking-summary p,
+.booking-record > p,
+.checkout-test-note {
+  color: var(--muted);
+}
+
+.booking-correct,
+.booking-summary > button {
+  justify-self: start;
+}
+
+.booking-quantity {
+  max-width: 15rem;
+}
+
+.booking-summary,
+.checkout-state {
+  align-self: start;
+  padding: clamp(16px, 4vw, 28px);
+  border: 1px solid var(--rule);
+  border-radius: 16px;
+  background: var(--surface);
+  overflow-wrap: anywhere;
+}
+
+.booking-summary {
+  background: var(--canvas);
+  gap: 10px;
+}
+
+.booking-summary h2,
+.checkout-state h1,
+.booking-record h2 {
+  line-height: 1.12;
+}
+
+.booking-quote {
+  display: grid;
+  gap: 4px;
+}
+
+.booking-footer {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  border-top: 1px solid var(--rule);
+  padding: 12px 20px max(12px, env(safe-area-inset-bottom));
+  background: var(--surface);
+}
+
+.booking-footer > div {
+  min-width: 0;
+  display: grid;
+}
+
+.booking-footer strong,
+.rental-total strong {
+  font-size: 22px;
+  line-height: 1.2;
+}
+
+.booking-footer .button {
+  text-align: center;
+}
+
+.checkout-page {
+  max-width: 1050px;
+  padding-block: clamp(26px, 6vw, 72px);
+}
+
+.checkout-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  margin: 0 0 22px;
+  padding: 0;
+  list-style: none;
+}
+
+.checkout-steps li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+}
+
+.checkout-steps li[aria-current="step"] {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.checkout-steps span {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--rule);
+  border-radius: 50%;
+}
+
+.checkout-steps li[aria-current="step"] span,
+.checkout-icon {
+  border-color: var(--lime);
+  color: var(--navy);
+  background: var(--lime);
+}
+
+.checkout-grid,
+.checkout-state,
+.checkout-intro {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+
+.checkout-intro {
+  gap: 12px;
+}
+
+.checkout-state h1 {
+  font-size: clamp(30px, 4.5vw, 44px);
+}
+
+.checkout-icon {
+  width: 42px;
+  height: 42px;
+  padding: 10px;
+  border-radius: 12px;
+}
+
+.checkout-deadline,
+.checkout-statuses {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.checkout-deadline svg {
+  width: 17px;
+  height: 17px;
+}
+
+.checkout-deadline strong {
+  font-variant-numeric: tabular-nums;
+}
+
+.rental-total {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule);
+}
+
+.rental-facts {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+}
+
+.rental-facts div {
+  display: grid;
+  gap: 2px 12px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+}
+
+.rental-facts dt {
+  color: var(--muted);
+}
+
+.rental-facts dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.rental-status {
+  display: inline-block;
+  padding: 4px 9px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.rental-status:is(
+  [data-status="confirmed"],
+  [data-status="paid"],
+  [data-status="completed"]
+) {
+  border-color: transparent;
+  background: var(--success-bg);
+  color: var(--success);
+}
+
+.rental-status[data-status="pending"] {
+  border-color: transparent;
+  background: var(--warning-bg);
+  color: var(--warning);
+}
+
+.booking-filters {
+  margin-bottom: 18px;
+}
+
+.booking-table-amount,
+.booking-list .rental-status {
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+
+.booking-table-amount {
+  font-variant-numeric: tabular-nums;
+}
+
+.booking-back {
+  margin-top: 12px;
+}
+
+.booking-record-grid {
+  margin-top: 12px;
+}
+
+.booking-record.dashboard-panel {
+  margin-top: 0;
+  overflow-wrap: anywhere;
+}
+
+.booking-record.dashboard-panel .rental-facts {
+  gap: 8px;
+}
+
+.booking-record.dashboard-panel .rental-facts div {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+}
+
+.booking-admin-action form {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 1px solid var(--rule);
+}
+
+@media (max-width: 479px) {
+  .dialog-booking {
+    width: 100%;
+    height: 100dvh;
+    max-height: 100dvh;
+    border-radius: 0;
+  }
+
+  .booking-footer .button {
+    flex: 1 1 auto;
+  }
+}
+
+@media (min-width: 480px) {
+  .booking-dates {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 850px) {
+  .booking-grid,
+  .checkout-grid,
+  .booking-record-grid {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1279px) {
+  .booking-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1280px) {
+  .booking-filters {
+    grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr)) auto;
+  }
+
+  .booking-list .workspace-table {
+    min-width: 60rem;
+  }
+
+  .booking-list .workspace-table th,
+  .booking-list .workspace-table td .button {
+    white-space: nowrap;
+    overflow-wrap: normal;
+  }
+}

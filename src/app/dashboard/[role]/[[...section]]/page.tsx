@@ -9,6 +9,10 @@ import { Brand } from "@/components/site/brand";
 import { DashboardNav } from "@/components/site/dashboard-nav";
 import { PublicShell } from "@/components/site/site-chrome";
 import { ThemeToggle } from "@/components/site/theme";
+import {
+  WorkspaceBooking,
+  WorkspaceBookings,
+} from "@/components/workspace/bookings";
 import { WorkspaceFeedback } from "@/components/workspace/feedback";
 import { ListingForm } from "@/components/workspace/listing-form";
 import {
@@ -27,6 +31,12 @@ import {
   listingHref,
   readListingQuery,
 } from "@/features/marketplace/workspace";
+import {
+  bookingHref,
+  bookingSections,
+  readBookingQuery,
+  recordIdPattern,
+} from "@/features/transactions/booking";
 import { readAccountProfile } from "@/lib/account-profile";
 import { readSession } from "@/lib/auth-server";
 import { dashboardHref, isRole, roleLabel, type Role } from "@/lib/identity";
@@ -75,27 +85,32 @@ export default async function Dashboard({
   const edit = section[2] === "edit";
   const entry = links[role].find((link) => link.section === active);
   if (!entry) notFound();
-  if (
-    id &&
-    (active !== "equipment" ||
-      role === "customer" ||
-      !equipmentIdPattern.test(id) ||
-      (section.length === 3 && !edit))
-  )
-    notFound();
+  const rentals = active === bookingSections[role];
+  if (id) {
+    const valid = rentals
+      ? section.length === 2 && recordIdPattern.test(id)
+      : active === "equipment" &&
+        role !== "customer" &&
+        equipmentIdPattern.test(id) &&
+        (section.length !== 3 || edit);
+    if (!valid) notFound();
+  }
 
   const path = dashboardHref(role);
   const listings = readListingQuery(query);
+  const bookingQuery = readBookingQuery(query);
   const favoritesPage = readPage(query.page);
   if (!session) {
     const destination =
       active === "equipment" && role !== "customer"
         ? listingHref(role, listings, id, edit)
-        : active === "favorites"
-          ? `${path}/favorites${queryString({ page: favoritesPage > 1 ? String(favoritesPage) : "" })}`
-          : active
-            ? `${path}/${active}`
-            : path;
+        : rentals
+          ? bookingHref(role, bookingQuery, id)
+          : active === "favorites"
+            ? `${path}/favorites${queryString({ page: favoritesPage > 1 ? String(favoritesPage) : "" })}`
+            : active
+              ? `${path}/${active}`
+              : path;
     redirect(accountHref("login", destination));
   }
   if (session.user.role !== role) {
@@ -139,11 +154,15 @@ export default async function Dashboard({
         <AccountNotice />
         <h1 id="dashboard-heading" tabIndex={-1}>
           {id
-            ? edit
-              ? "Edit equipment"
-              : role === "admin"
-                ? "Review listing"
-                : "Listing details"
+            ? rentals
+              ? role === "customer"
+                ? "Rental details"
+                : `Booking GP-${id.toUpperCase()}`
+              : edit
+                ? "Edit equipment"
+                : role === "admin"
+                  ? "Review listing"
+                  : "Listing details"
             : active
               ? entry.label
               : role === "admin"
@@ -174,6 +193,21 @@ export default async function Dashboard({
               </p>
             )}
           </section>
+        ) : rentals ? (
+          <Suspense
+            key={bookingHref(role, bookingQuery, id)}
+            fallback={
+              <p className="dashboard-panel" role="status">
+                Loading rentals…
+              </p>
+            }
+          >
+            {id ? (
+              <WorkspaceBooking role={role} id={id} query={bookingQuery} />
+            ) : (
+              <WorkspaceBookings role={role} query={bookingQuery} />
+            )}
+          </Suspense>
         ) : active === "equipment" && role !== "customer" ? (
           <Suspense
             fallback={
@@ -216,6 +250,16 @@ export default async function Dashboard({
             <div className="workspace-actions">
               <Link className="button button-secondary" href="/equipment">
                 Browse equipment
+              </Link>
+              <Link
+                className="button button-secondary"
+                href={bookingHref(role)}
+              >
+                {
+                  links[role].find(
+                    (link) => link.section === bookingSections[role],
+                  )?.label
+                }
               </Link>
               {role === "customer" ? (
                 <Link

@@ -14,7 +14,7 @@ type DialogProps = {
   onClose: () => void;
   trigger: RefObject<HTMLElement | null>;
   children: ReactNode;
-  variant?: "menu" | "dates" | "filters" | "center";
+  variant?: "menu" | "dates" | "filters" | "center" | "booking";
   initialFocus?: RefObject<HTMLElement | null>;
   dismissible?: boolean;
 };
