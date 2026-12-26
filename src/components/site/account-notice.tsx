@@ -8,6 +8,7 @@ const noticeEvent = "gearport:account-notice";
 const messages = {
   login: "You’re logged in",
   register: "Your account is ready",
+  role: "Your role changed. You’re now in your new workspace. Your existing listings and rentals keep their current status.",
 };
 
 export function rememberAccountNotice(mode: keyof typeof messages) {
@@ -35,7 +36,9 @@ function subscribe(listener: () => void) {
 function snapshot() {
   try {
     const mode = sessionStorage.getItem(key);
-    return mode === "login" || mode === "register" ? messages[mode] : "";
+    return mode === "login" || mode === "register" || mode === "role"
+      ? messages[mode]
+      : "";
   } catch {
     return "";
   }

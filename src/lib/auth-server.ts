@@ -8,6 +8,7 @@ import { MongoClient } from "mongodb";
 import { headers } from "next/headers";
 import { cache } from "react";
 
+import { profileFields, profileUpdate } from "@/features/dashboard/profile";
 import {
   isProfilePhoto,
   isRegistrationPassword,
@@ -73,11 +74,22 @@ function initializeAuth({
     logger: { disabled: true },
     user: {
       modelName: "users",
+      changeEmail: { enabled: false },
       additionalFields: {
         role: {
           type: ["customer", "owner", "admin"],
           defaultValue: "customer",
           input: false,
+        },
+        phone: {
+          type: "string",
+          required: false,
+          validator: { input: profileFields.phone },
+        },
+        address: {
+          type: "string",
+          required: false,
+          validator: { input: profileFields.address },
         },
       },
     },
@@ -92,6 +104,17 @@ function initializeAuth({
     socialProviders: google ? { google } : {},
     hooks: {
       before: createAuthMiddleware(async (context) => {
+        if (context.path === "/update-user") {
+          const update = profileUpdate.safeParse(context.body);
+          if (!update.success) {
+            throw new APIError("BAD_REQUEST", {
+              code: "INVALID_PROFILE_UPDATE",
+              message:
+                "Update only your name, photo URL, phone number or address using valid values.",
+            });
+          }
+          return { context: { body: update.data } };
+        }
         if (context.path !== "/sign-up/email") return;
         if (
           typeof context.body?.name !== "string" ||

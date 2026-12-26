@@ -15,11 +15,17 @@ import {
 } from "@/components/workspace/bookings";
 import { WorkspaceFeedback } from "@/components/workspace/feedback";
 import { ListingForm } from "@/components/workspace/listing-form";
+import { WorkspaceOverview } from "@/components/workspace/overview";
+import { WorkspaceProfileForm } from "@/components/workspace/profile";
+import { WorkspaceFailure } from "@/components/workspace/records";
+import { WorkspaceUsers } from "@/components/workspace/users";
+import { WorkspaceAvatar } from "@/components/workspace/workspace-avatar";
 import {
   WorkspaceFavorites,
   WorkspaceListing,
   WorkspaceListings,
 } from "@/components/workspace/listings";
+import { readUsersQuery, usersHref } from "@/features/dashboard/users";
 import { publicUploadOrigin } from "@/features/marketplace/api";
 import {
   equipmentIdPattern,
@@ -100,6 +106,7 @@ export default async function Dashboard({
   const listings = readListingQuery(query);
   const bookingQuery = readBookingQuery(query);
   const favoritesPage = readPage(query.page);
+  const users = readUsersQuery(query);
   if (!session) {
     const destination =
       active === "equipment" && role !== "customer"
@@ -108,9 +115,11 @@ export default async function Dashboard({
           ? bookingHref(role, bookingQuery, id)
           : active === "favorites"
             ? `${path}/favorites${queryString({ page: favoritesPage > 1 ? String(favoritesPage) : "" })}`
-            : active
-              ? `${path}/${active}`
-              : path;
+            : active === "users" && role === "admin"
+              ? usersHref(users)
+              : active
+                ? `${path}/${active}`
+                : path;
     redirect(accountHref("login", destination));
   }
   if (session.user.role !== role) {
@@ -120,6 +129,7 @@ export default async function Dashboard({
         <div className="wrap dashboard-restricted">
           <h1>Access restricted</h1>
           <p>This workspace is available to {roleLabel[role]} accounts.</p>
+          <p>Your current role is {roleLabel[session.user.role]}.</p>
           <Link className="button button-primary" href="/dashboard">
             Go to my dashboard
           </Link>
@@ -131,8 +141,6 @@ export default async function Dashboard({
     );
   }
 
-  const profile =
-    active === "profile" ? await readAccountProfile(session.user.id) : null;
   return (
     <div className="dashboard-layout">
       <aside className="dashboard-rail fixed-dark">
@@ -146,53 +154,64 @@ export default async function Dashboard({
       </aside>
       <main id="main-content" tabIndex={-1} className="dashboard-main">
         <header className="dashboard-account">
+          <WorkspaceAvatar
+            name={session.user.name}
+            image={session.user.image}
+          />
           <span className="account-role">{roleLabel[role]}</span>
           <span className="dashboard-name">{session.user.name}</span>
           <ThemeToggle />
           <LogoutButton className="button button-secondary" />
         </header>
         <AccountNotice />
-        <h1 id="dashboard-heading" tabIndex={-1}>
-          {id
-            ? rentals
-              ? role === "customer"
-                ? "Rental details"
-                : `Booking GP-${id.toUpperCase()}`
-              : edit
-                ? "Edit equipment"
+        <div className="overview-panel-heading">
+          <h1 id="dashboard-heading" tabIndex={-1}>
+            {id
+              ? rentals
+                ? role === "customer"
+                  ? "Rental details"
+                  : `Booking GP-${id.toUpperCase()}`
+                : edit
+                  ? "Edit equipment"
+                  : role === "admin"
+                    ? "Review listing"
+                    : "Listing details"
+              : active
+                ? entry.label
                 : role === "admin"
-                  ? "Review listing"
-                  : "Listing details"
-            : active
-              ? entry.label
-              : role === "admin"
-                ? "Platform overview"
-                : "Overview"}
-        </h1>
+                  ? "Platform overview"
+                  : "Overview"}
+          </h1>
+          {!active && role === "owner" ? (
+            <Link
+              className="button button-primary"
+              href={`${path}/add-equipment`}
+            >
+              Add equipment
+            </Link>
+          ) : null}
+        </div>
         <WorkspaceFeedback />
         {active === "profile" ? (
-          <section className="dashboard-panel" aria-label="Account details">
-            {profile ? (
-              <dl>
-                <div>
-                  <dt>Full name</dt>
-                  <dd>{profile.name}</dd>
-                </div>
-                <div>
-                  <dt>Email</dt>
-                  <dd>{profile.email}</dd>
-                </div>
-                <div>
-                  <dt>Role</dt>
-                  <dd>{roleLabel[profile.role]}</dd>
-                </div>
-              </dl>
-            ) : (
-              <p role="status">
-                Your profile is temporarily unavailable. Reload to try again.
+          <Suspense
+            fallback={
+              <p className="dashboard-panel" role="status">
+                Loading profile…
               </p>
-            )}
-          </section>
+            }
+          >
+            <DashboardProfile id={session.user.id} />
+          </Suspense>
+        ) : active === "users" && role === "admin" ? (
+          <Suspense
+            fallback={
+              <p className="dashboard-panel" role="status">
+                Loading users…
+              </p>
+            }
+          >
+            <WorkspaceUsers query={users} />
+          </Suspense>
         ) : rentals ? (
           <Suspense
             key={bookingHref(role, bookingQuery, id)}
@@ -245,49 +264,26 @@ export default async function Dashboard({
             <WorkspaceFavorites page={favoritesPage} />
           </Suspense>
         ) : !active ? (
-          <section className="dashboard-panel" aria-label="Workspace">
-            <h2>{roleLabel[role]} workspace</h2>
-            <div className="workspace-actions">
-              <Link className="button button-secondary" href="/equipment">
-                Browse equipment
-              </Link>
-              <Link
-                className="button button-secondary"
-                href={bookingHref(role)}
-              >
-                {
-                  links[role].find(
-                    (link) => link.section === bookingSections[role],
-                  )?.label
-                }
-              </Link>
-              {role === "customer" ? (
-                <Link
-                  className="button button-secondary"
-                  href={`${path}/favorites`}
-                >
-                  View favorites
-                </Link>
-              ) : (
-                <Link
-                  className="button button-secondary"
-                  href={`${path}/equipment`}
-                >
-                  {role === "owner" ? "Manage equipment" : "All equipment"}
-                </Link>
-              )}
-              {role === "owner" ? (
-                <Link
-                  className="button button-primary"
-                  href={`${path}/add-equipment`}
-                >
-                  Add equipment
-                </Link>
-              ) : null}
-            </div>
-          </section>
+          <Suspense
+            fallback={
+              <p className="dashboard-panel" role="status">
+                Loading overview…
+              </p>
+            }
+          >
+            <WorkspaceOverview role={role} />
+          </Suspense>
         ) : null}
       </main>
     </div>
+  );
+}
+
+async function DashboardProfile({ id }: { id: string }) {
+  const profile = await readAccountProfile(id);
+  return profile.ok ? (
+    <WorkspaceProfileForm profile={profile.value} />
+  ) : (
+    <WorkspaceFailure error={profile.error} />
   );
 }

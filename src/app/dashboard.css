@@ -293,6 +293,227 @@
   opacity: 0.52;
 }
 
+.overview-panel-heading,
+.dashboard-profile-identity {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+}
+
+.overview-panel-heading {
+  justify-content: space-between;
+}
+
+.overview-metrics,
+.overview-grid,
+.overview-favorites,
+.overview-rental-copy,
+.dashboard-profile-form {
+  display: grid;
+  min-width: 0;
+  gap: 12px;
+}
+
+.overview-metrics {
+  margin-top: 24px;
+}
+
+.overview-metric {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  padding: 16px;
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  background: var(--surface);
+  overflow-wrap: anywhere;
+}
+
+a.overview-metric:hover,
+.overview-favorites a:hover {
+  border-color: var(--control);
+}
+
+.overview-metric strong,
+.overview-revenue strong {
+  font-size: clamp(22px, 2.4vw, 30px);
+  line-height: 1.2;
+}
+
+.overview-metric span,
+.overview-metric small,
+.overview-context,
+.dashboard-profile-identity p {
+  color: var(--muted);
+}
+
+.overview-metric small {
+  font-size: 0.875rem;
+}
+
+.overview-grid {
+  row-gap: 0;
+}
+
+.overview-grid .dashboard-panel {
+  min-width: 0;
+  align-content: start;
+}
+
+.overview-rental-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+
+.overview-rental-copy {
+  flex: 1 1 210px;
+  gap: 4px;
+  overflow-wrap: anywhere;
+}
+
+.overview-rental-copy h3 {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.overview-photo {
+  width: min(152px, 100%);
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  border-radius: 10px;
+  background: var(--photo-surface);
+}
+
+.overview-favorites {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+  list-style: none;
+  padding: 0;
+}
+
+.overview-favorites a {
+  display: block;
+  height: 100%;
+  padding: 8px;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+}
+
+.overview-counts > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.overview-chart {
+  --overview-bar: #41633c;
+}
+
+[data-theme="dark"] .overview-chart {
+  --overview-bar: var(--lime);
+}
+
+.overview-chart-plot {
+  min-width: 0;
+  width: 100%;
+}
+
+.overview-chart-values > summary {
+  width: fit-content;
+  min-height: 44px;
+  padding: 10px 0;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.overview-chart-values table {
+  width: 100%;
+  text-align: start;
+  table-layout: fixed;
+}
+
+.overview-chart-values :is(th, td) {
+  border-top: 1px solid var(--rule);
+  padding: 8px 4px;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+
+.dashboard-profile {
+  max-width: 650px;
+  gap: 20px;
+}
+
+.dashboard-profile-identity,
+.role-result {
+  overflow-wrap: anywhere;
+}
+
+.dashboard-profile-form input[readonly] {
+  background: var(--canvas);
+}
+
+.workspace-avatar {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--navy);
+  color: var(--lime);
+  font-weight: 700;
+}
+
+.dashboard-profile-identity .workspace-avatar {
+  width: 64px;
+  height: 64px;
+}
+
+.workspace-avatar img,
+.record-name .workspace-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.role-warning,
+.role-result {
+  padding: 12px;
+  border-radius: 10px;
+}
+
+.role-warning {
+  background: var(--warning-bg);
+  color: var(--warning);
+}
+
+.role-result {
+  display: grid;
+  gap: 12px;
+  background: var(--success-bg);
+  color: var(--success);
+}
+
+@media (max-width: 767px) {
+  .overview-chart-count {
+    display: none;
+  }
+}
+
+@media (min-width: 390px) {
+  .overview-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 1279px) {
   .workspace-table,
   .workspace-table tbody,
@@ -334,6 +555,10 @@
     grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) auto;
   }
 
+  .workspace-filters.user-filters {
+    grid-template-columns: minmax(0, 1.5fr) repeat(2, minmax(0, 1fr)) auto;
+  }
+
   .workspace-detail-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -373,6 +598,14 @@
 
   .dashboard-account {
     justify-content: flex-end;
+  }
+
+  .overview-metrics {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  }
+
+  .overview-grid {
+    grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
   }
 
   .workspace-table-scroll {
