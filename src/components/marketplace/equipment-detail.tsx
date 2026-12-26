@@ -41,12 +41,14 @@ export function EquipmentDetail({
   unavailableDates,
   favorite,
   catalogPath = "/equipment",
+  customer = true,
 }: {
   item: EquipmentDetailData;
   earliest: string;
   unavailableDates?: readonly string[];
   favorite?: FavoriteAction;
   catalogPath?: string;
+  customer?: boolean;
 }) {
   const [photo, setPhoto] = useState(0);
   const [showDates, setShowDates] = useState(false);
@@ -154,7 +156,7 @@ export function EquipmentDetail({
               ref={dateTrigger}
               className="button button-primary detail-book"
               type="button"
-              disabled={!canBook}
+              disabled={!canBook || !customer}
               aria-haspopup="dialog"
               aria-expanded={showDates}
               onClick={() => setShowDates(true)}
@@ -176,7 +178,7 @@ export function EquipmentDetail({
           <button
             type="button"
             className="button button-secondary detail-favorite"
-            disabled={!favorite || favorite.busy}
+            disabled={!customer || !favorite || favorite.busy}
             aria-pressed={favorite?.saved ?? false}
             onClick={favorite?.toggle}
           >
@@ -187,7 +189,7 @@ export function EquipmentDetail({
                 ? "Saved"
                 : "Save to favorites"}
           </button>
-          {!favorite ? (
+          {customer && !favorite ? (
             <p className="detail-note">Account favorites are coming soon.</p>
           ) : null}
           {favorite?.error ? (
@@ -196,9 +198,11 @@ export function EquipmentDetail({
             </p>
           ) : null}
           <p className="detail-note">
-            {canBook
-              ? "You’ll review the total before paying."
-              : "Check back for availability."}
+            {!customer
+              ? "Booking and favorites are available in Customer accounts."
+              : canBook
+                ? "You’ll review the total before paying."
+                : "Check back for availability."}
           </p>
           {length ? (
             <div className="rental-estimate" role="status">

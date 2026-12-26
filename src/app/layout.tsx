@@ -5,6 +5,7 @@ import { themeInitialization } from "@/lib/theme";
 import "./globals.css";
 import "./home.css";
 import "./marketplace.css";
+import "./dashboard.css";
 
 export const metadata: Metadata = {
   title: { default: "GearPort", template: "%s | GearPort" },

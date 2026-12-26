@@ -3,9 +3,11 @@ import {
   locationLabel,
   type CatalogSource,
   type Category,
+  type EquipmentDetail,
   type EquipmentSummary,
   type RentalType,
 } from "./equipment";
+import { dateKey, parseDate, shiftDate } from "@/lib/dates";
 
 type FixtureListing = EquipmentSummary & {
   homePhoto: string;
@@ -185,4 +187,52 @@ export const fixtureCatalog: CatalogSource = {
 
 export function fixtureEquipmentName(id: string) {
   return entries.find((item) => item.id === id)?.name;
+}
+
+export function fixtureEquipmentDetail(id: string) {
+  const entry = entries.find((item) => item.id === id);
+  if (!entry) return null;
+
+  const { bookings, homePhoto, ...summary } = entry;
+  const sony = id === "gp-007";
+  const photo = sony
+    ? {
+        src: "/images/equipment/detail-0.jpg",
+        alt: "Sony A7 III camera with lens from the front",
+      }
+    : summary.image;
+  const item: EquipmentDetail = {
+    ...summary,
+    name: sony ? "Sony A7 III + 28–70mm lens" : summary.name,
+    image: photo,
+    gallery:
+      photo.src === homePhoto
+        ? [photo]
+        : [
+            photo,
+            { src: homePhoto, alt: `${summary.name} from another angle` },
+          ],
+    units: sony ? 2 : Number(summary.available),
+    owner: sony ? "Farhan Ahmed" : "Local equipment owner",
+    included: sony
+      ? "A full-frame mirrorless camera with a 28–70mm zoom lens, two batteries, a charger and a padded carry bag."
+      : summary.name,
+    condition: sony
+      ? "Excellent / Light wear on the strap. Glass is clear."
+      : "Confirm the item’s condition with the owner before renting.",
+    terms: sony
+      ? "Keep the camera dry. Return the full kit in its case by the agreed time on the last rental day."
+      : "Check the rental dates and return arrangements with the owner.",
+  };
+  const unavailableDates = bookings?.flatMap(({ start, end }) => {
+    const days: string[] = [];
+    for (
+      let day = parseDate(start);
+      day && dateKey(day) <= end;
+      day = shiftDate(day, 1)
+    )
+      days.push(dateKey(day));
+    return days;
+  });
+  return { item, unavailableDates };
 }

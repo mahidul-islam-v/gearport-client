@@ -1,0 +1,132 @@
+.dashboard-layout {
+  min-height: 100dvh;
+}
+
+.dashboard-rail {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 16px var(--margin);
+  background: var(--navy);
+}
+
+.dashboard-compact-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dashboard-nav {
+  display: none;
+  gap: 4px;
+}
+
+.dashboard-nav a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 12px;
+  border-radius: 10px;
+  font-weight: 700;
+}
+
+.dashboard-nav a[aria-current="page"],
+.dashboard-rail .mobile-links a[aria-current="page"] {
+  background: var(--lime);
+  color: var(--navy);
+}
+
+.dashboard-main {
+  min-width: 0;
+  padding: 20px var(--margin) 48px;
+}
+
+.dashboard-account {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 28px;
+}
+
+.dashboard-name,
+.dashboard-panel dd {
+  overflow-wrap: anywhere;
+}
+
+.dashboard-main h1,
+.dashboard-restricted h1 {
+  font-size: var(--heading);
+}
+
+.dashboard-panel {
+  display: grid;
+  gap: 14px;
+  margin-top: 24px;
+  padding: 20px;
+  border: 1px solid var(--rule);
+  border-radius: 16px;
+  background: var(--surface);
+}
+
+.dashboard-panel h2 {
+  font-size: 24px;
+}
+
+.dashboard-panel .button {
+  justify-self: start;
+}
+
+.dashboard-panel dl {
+  display: grid;
+  gap: 16px;
+}
+
+.dashboard-panel dt {
+  color: var(--muted);
+}
+
+.dashboard-panel dd {
+  font-weight: 700;
+}
+
+.dashboard-restricted {
+  min-height: 55vh;
+  padding-block: 48px;
+}
+
+.dashboard-restricted p {
+  margin-block: 12px 24px;
+}
+
+.dashboard-restricted .button {
+  margin: 0 8px 12px 0;
+}
+
+@media (min-width: 1280px) {
+  .dashboard-layout {
+    display: grid;
+    grid-template-columns: 248px minmax(0, 1fr);
+  }
+
+  .dashboard-rail {
+    display: block;
+    padding: 28px 22px;
+  }
+
+  .dashboard-nav {
+    display: flex;
+    flex-direction: column;
+    margin-top: 32px;
+  }
+
+  .dashboard-menu-toggle,
+  .dashboard-workspace {
+    display: none;
+  }
+
+  .dashboard-account {
+    justify-content: flex-end;
+  }
+}

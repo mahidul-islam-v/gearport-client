@@ -2,10 +2,9 @@ import { ArrowUp } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
+import { FooterAccounts } from "./account-links";
 import { Brand } from "./brand";
-import { MobileMenu, PublicLinks, type PublicPage } from "./mobile-menu";
-import { ThemeToggle } from "./theme";
-import { accountHref } from "@/lib/return-path";
+import { HeaderAccounts, PublicLinks, type PublicPage } from "./mobile-menu";
 
 export function SiteHeader({
   page,
@@ -30,24 +29,7 @@ export function SiteHeader({
         <nav className="desktop-nav" aria-label="Main navigation">
           <PublicLinks page={page} />
         </nav>
-        <div className="header-actions">
-          <ThemeToggle />
-          <Link
-            className="desktop-account header-login"
-            href={accountHref("login", returnTo)}
-            aria-current={page === "login" ? "page" : undefined}
-          >
-            Log in
-          </Link>
-          <Link
-            className="button button-primary desktop-account header-register"
-            href={accountHref("register", returnTo)}
-            aria-current={page === "register" ? "page" : undefined}
-          >
-            Register
-          </Link>
-          <MobileMenu page={page} returnTo={returnTo} />
-        </div>
+        <HeaderAccounts page={page} returnTo={returnTo} />
       </div>
     </header>
   );
@@ -61,8 +43,7 @@ export function SiteFooter() {
         <nav aria-label="Footer navigation">
           <Link href="/equipment">All equipment</Link>
           <Link href="/#how-it-works">How it works</Link>
-          <Link href="/login">Log in</Link>
-          <Link href="/register">Register</Link>
+          <FooterAccounts />
         </nav>
         <a
           className="icon-button back-top"

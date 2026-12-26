@@ -1,21 +1,25 @@
-import { ArrowLeft } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
 import { Brand } from "./brand";
+import { AccountForm } from "./account-form";
 import { ThemeToggle } from "./theme";
+import { accountAvailability } from "@/lib/auth-server";
 import { accountHref } from "@/lib/return-path";
 
 export function AccountShell({
   mode,
   returnTo,
   equipment,
+  oauthError = false,
 }: {
   mode: "login" | "register";
   returnTo: string;
   equipment?: string;
+  oauthError?: boolean;
 }) {
   const login = mode === "login";
+  const availability = accountAvailability();
 
   return (
     <div className="account-layout">
@@ -45,23 +49,36 @@ export function AccountShell({
               {login ? "Sign in" : "Register"} to continue to{" "}
               {equipment ? (
                 <strong>{equipment}</strong>
+              ) : returnTo.startsWith("/dashboard") ? (
+                "your dashboard"
               ) : (
                 "the equipment details"
               )}
               .
             </p>
+          ) : !login ? (
+            <p>Save favorites and book equipment near you.</p>
           ) : null}
-          <div className="account-unavailable">
-            <h2>
-              {login ? "Sign-in is coming soon" : "Registration is coming soon"}
-            </h2>
-            <p>
-              You can browse listings while GearPort accounts are being set up.
-            </p>
-          </div>
-          <Link className="button button-primary" href="/equipment">
-            <ArrowLeft aria-hidden="true" /> Browse equipment
-          </Link>
+          {!availability.enabled ? (
+            <div className="account-unavailable" role="status">
+              <h2>
+                {login
+                  ? "Sign-in is coming soon"
+                  : "Registration is coming soon"}
+              </h2>
+              <p>
+                <Link href="/equipment">Browse equipment</Link>
+              </p>
+            </div>
+          ) : null}
+          {availability.enabled ? (
+            <AccountForm
+              mode={mode}
+              returnTo={returnTo}
+              oauthError={oauthError}
+              google={availability.google}
+            />
+          ) : null}
           <p className="account-switch">
             {login ? "New to GearPort?" : "Already have an account?"}{" "}
             <Link href={accountHref(login ? "register" : "login", returnTo)}>

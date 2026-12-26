@@ -665,6 +665,10 @@ svg.lucide {
   color: var(--muted);
   margin-top: 8px;
 }
+.account-unavailable a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
 .account-switch a {
   display: inline-flex;
   align-items: center;
@@ -706,6 +710,131 @@ svg.lucide {
   .account-main {
     padding-top: clamp(100px, 11vw, 164px);
   }
+}
+
+.account-controls {
+  margin-top: 24px;
+}
+
+.account-google,
+.account-form > .button {
+  width: 100%;
+}
+
+.account-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-block: 16px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.account-divider::before,
+.account-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--rule);
+}
+
+.account-form {
+  display: grid;
+  gap: 8px;
+}
+
+.account-form label {
+  font-weight: 700;
+}
+
+.account-form input {
+  min-width: 0;
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 1px solid var(--control);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.account-form input + label {
+  margin-top: 6px;
+}
+
+.account-form #password-help {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.account-feedback:empty {
+  display: none;
+}
+
+.account-form .button {
+  margin-top: 8px;
+}
+
+.account-notice {
+  position: fixed;
+  z-index: 10;
+  inset: auto var(--margin) max(20px, env(safe-area-inset-bottom)) auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: calc(100% - var(--margin) * 2);
+  padding: 4px 8px 4px 16px;
+  border: 1px solid var(--success);
+  border-radius: 12px;
+  background: var(--success-bg);
+  color: var(--success);
+  font-weight: 700;
+}
+
+.account-role {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  width: fit-content;
+  padding: 4px 9px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.mobile-links .account-role {
+  margin: 8px 12px 0;
+}
+
+.logout-link {
+  min-height: 44px;
+  font-weight: 700;
+  text-align: left;
+}
+
+.mobile-links .logout-link {
+  padding-inline: 12px;
+}
+
+.logout-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.logout-error {
+  color: var(--error);
+  font-weight: 700;
+}
+
+.header-actions:has(.logout-error) {
+  position: relative;
+}
+
+.header-actions > .logout-error {
+  position: absolute;
+  inset: 100% 0 auto auto;
+  padding: 8px;
+  background: var(--navy);
+  color: #ffb1ba;
 }
 
 @media (prefers-reduced-motion: reduce) {
