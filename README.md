@@ -1,5 +1,9 @@
 # GearPort Client
 
+**[Visit GearPort](https://gearport-client.vercel.app/)**
+
+[![GearPort homepage showing the equipment rental marketplace](docs/gearport-home.png)](https://gearport-client.vercel.app/)
+
 `gearport-client` is the Next.js web app for GearPort, an equipment rental marketplace for Bangladesh. It works with the [GearPort Server](https://github.com/mahidul-islam-v/gearport-server) Express API.
 
 The [Vercel frontend](https://gearport-client.vercel.app) serves the home (`/`), equipment (`/equipment`) and sign-in (`/login`) pages with HTTP 200. Protected pages redirect signed-out visitors to sign-in. The [Render API](https://gearport-server.onrender.com/health) is deployed. Hosted email and password sign-in passed Customer and Admin checks. Google sign-in, photo uploads, Stripe test checkout and completion emails each require their provider settings.
