@@ -1,5 +1,5 @@
 .detail-dates {
-  margin-top: 12px;
+  margin-top: 16px;
 }
 
 .dialog-booking {
@@ -29,7 +29,7 @@
   overflow: auto;
   overscroll-behavior: contain;
   scroll-padding-block: 16px;
-  padding: 18px 20px;
+  padding: var(--panel-padding);
 }
 
 .booking-grid,
@@ -40,7 +40,7 @@
 .booking-record {
   display: grid;
   align-content: start;
-  gap: 16px;
+  gap: var(--form-gap);
   min-width: 0;
 }
 
@@ -62,7 +62,7 @@
 .booking-summary p,
 .booking-record > p,
 .checkout-test-note {
-  color: var(--muted);
+  color: var(--text-secondary);
 }
 
 .booking-correct,
@@ -77,7 +77,7 @@
 .booking-summary,
 .checkout-state {
   align-self: start;
-  padding: clamp(16px, 3vw, 22px);
+  padding: var(--panel-padding);
   border: 1px solid var(--rule);
   border-radius: 16px;
   background: var(--surface);
@@ -86,7 +86,7 @@
 
 .booking-summary {
   background: var(--canvas);
-  gap: 10px;
+  gap: 14px;
 }
 
 .booking-summary h2,
@@ -97,7 +97,7 @@
 
 .booking-quote {
   display: grid;
-  gap: 4px;
+  gap: 8px;
 }
 
 .booking-footer {
@@ -106,9 +106,9 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 10px 16px;
+  gap: 12px 16px;
   border-top: 1px solid var(--rule);
-  padding: 12px 20px max(12px, env(safe-area-inset-bottom));
+  padding: 16px var(--panel-padding) max(16px, env(safe-area-inset-bottom));
   background: var(--surface);
 }
 
@@ -121,6 +121,7 @@
 .rental-total strong {
   font-size: 22px;
   line-height: 1.2;
+  font-variant-numeric: tabular-nums;
 }
 
 .booking-footer .button {
@@ -129,14 +130,14 @@
 
 .checkout-page {
   max-width: 960px;
-  padding-block: clamp(26px, 5vw, 56px);
+  padding-block: clamp(36px, 5vw, 64px);
 }
 
 .checkout-steps {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px 24px;
-  margin: 0 0 22px;
+  gap: 12px 24px;
+  margin: 0 0 28px;
   padding: 0;
   list-style: none;
 }
@@ -145,12 +146,12 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  color: var(--muted);
+  color: var(--text-secondary);
 }
 
 .checkout-steps li[aria-current="step"] {
   color: var(--text);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .checkout-steps span {
@@ -173,12 +174,12 @@
 .checkout-state,
 .checkout-intro {
   display: grid;
-  gap: 16px;
+  gap: var(--form-gap);
   min-width: 0;
 }
 
 .checkout-intro {
-  gap: 12px;
+  gap: 16px;
 }
 
 .checkout-state h1 {
@@ -215,13 +216,13 @@
   justify-content: space-between;
   align-items: baseline;
   gap: 8px 16px;
-  padding-top: 12px;
+  padding-top: 16px;
   border-top: 1px solid var(--rule);
 }
 
 .rental-facts {
   display: grid;
-  gap: 8px;
+  gap: 12px;
   margin: 0;
 }
 
@@ -232,7 +233,7 @@
 }
 
 .rental-facts dt {
-  color: var(--muted);
+  color: var(--text-secondary);
 }
 
 .rental-facts dd {
@@ -247,7 +248,7 @@
   border: 1px solid var(--rule);
   border-radius: 999px;
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 500;
 }
 
 .rental-status:is(
@@ -267,7 +268,7 @@
 }
 
 .booking-filters {
-  margin-bottom: 18px;
+  margin-bottom: 24px;
 }
 
 .booking-table-amount,
@@ -281,11 +282,11 @@
 }
 
 .booking-back {
-  margin-top: 12px;
+  margin-top: 16px;
 }
 
 .booking-record-grid {
-  margin-top: 12px;
+  margin-top: 16px;
 }
 
 .booking-record.dashboard-panel {
@@ -294,7 +295,7 @@
 }
 
 .booking-record.dashboard-panel .rental-facts {
-  gap: 8px;
+  gap: 12px;
 }
 
 .booking-record.dashboard-panel .rental-facts div {
@@ -304,8 +305,8 @@
 .booking-admin-action form {
   display: grid;
   justify-items: start;
-  gap: 12px;
-  padding-top: 16px;
+  gap: 16px;
+  padding-top: 20px;
   border-top: 1px solid var(--rule);
 }
 

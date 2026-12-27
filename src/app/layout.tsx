@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
 import { themeInitialization } from "@/lib/theme";
+import "@fontsource-variable/inter";
 import "./globals.css";
 import "./home.css";
 import "./marketplace.css";

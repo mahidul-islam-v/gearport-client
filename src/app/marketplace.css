@@ -2,7 +2,7 @@
   display: grid;
   align-items: center;
   gap: 0;
-  padding: 8px;
+  padding: 10px;
   border-radius: 18px;
   background: var(--surface);
   color: var(--text);
@@ -16,7 +16,7 @@
   min-width: 0;
   min-height: 49px;
   gap: 12px;
-  padding: 0 9px;
+  padding: 0 12px;
 }
 
 .search-query {
@@ -25,6 +25,7 @@
 .search-field svg {
   width: 21px;
   height: 21px;
+  color: var(--text-secondary);
 }
 
 .search-field input {
@@ -38,12 +39,12 @@
 }
 
 .search-field input::placeholder {
-  color: var(--muted);
+  color: var(--text-secondary);
   opacity: 1;
 }
 .search-submit {
   min-height: 50px;
-  margin-top: 5px;
+  margin-top: 6px;
 }
 .search-submit svg {
   width: 21px;
@@ -53,7 +54,7 @@
 .equipment-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 39px var(--gap);
+  gap: 44px var(--gap);
 }
 
 .gear-card {
@@ -90,7 +91,7 @@
   padding: 4px 12px;
   border-radius: 999px;
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 500;
 }
 
 .availability span {
@@ -145,8 +146,8 @@
 .gear-card-meta {
   min-height: 20px;
   margin-top: 17px;
-  color: var(--muted);
-  font-size: 15px;
+  color: var(--text-secondary);
+  font-size: 14px;
 }
 
 .gear-card-meta svg {
@@ -157,15 +158,14 @@
 .gear-card-home .gear-card-meta {
   display: flex;
   align-items: center;
-  gap: 7px;
-  font-size: 16px;
+  gap: 8px;
 }
 
 .gear-card h3 {
   flex: 1;
-  margin-top: 5px;
-  font-size: clamp(24px, 3vw, 27px);
-  line-height: 32px;
+  margin-top: 8px;
+  font-size: clamp(22px, 3vw, 25px);
+  line-height: 1.22;
 }
 
 .gear-card-actions {
@@ -173,40 +173,42 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0 8px;
+  gap: 0 12px;
   min-height: 44px;
-  margin-top: 2px;
+  margin-top: 12px;
+  padding-top: 4px;
+  border-top: 1px solid var(--rule);
 }
 
 .gear-card-actions .text-link {
-  gap: 10px;
+  gap: 8px;
+  font-size: 14px;
   white-space: nowrap;
 }
 .gear-price {
   white-space: nowrap;
   font-size: 19px;
   letter-spacing: -0.024em;
-  font-weight: 700;
+  font-variant-numeric: tabular-nums;
 }
 .gear-card-home .gear-price {
   font-size: 21px;
 }
-.gear-card-home .gear-price span {
-  color: var(--muted);
-  font-size: 17px;
-  font-weight: 400;
+.gear-price span {
+  color: var(--text-secondary);
+  font-size: 14px;
   letter-spacing: 0;
 }
 
 .catalog {
-  padding-block: 30px 68px;
+  padding-block: 36px 76px;
 }
 .catalog-title {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  margin-bottom: 30px;
+  margin-bottom: 32px;
 }
 .catalog-title h1,
 .recovery h1 {
@@ -222,8 +224,8 @@
 }
 .catalog-toolbar {
   display: grid;
-  align-items: center;
-  gap: 16px;
+  align-items: end;
+  gap: 20px;
   margin-top: 28px;
 }
 
@@ -231,7 +233,7 @@
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 12px;
 }
 
 .catalog-filter-buttons .button {
@@ -246,20 +248,23 @@
 }
 .sort-field {
   display: grid;
-  gap: 6px;
+  gap: 8px;
   justify-self: start;
-  font-weight: 700;
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: 500;
 }
 .sort-field select {
   min-width: 166px;
   min-height: 48px;
+  font-size: 16px;
 }
 .active-filters {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 5px 8px;
-  margin-top: 16px;
+  gap: 8px 12px;
+  margin-top: 20px;
 }
 .filter-chip {
   display: inline-flex;
@@ -283,24 +288,24 @@
   padding-inline: 8px;
 }
 .catalog-results {
-  margin-top: 26px;
+  margin-top: 36px;
 }
 .catalog-count {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 6px 16px;
-  color: var(--muted);
+  color: var(--text-secondary);
   font-size: 15px;
   font-weight: 400;
   line-height: 1.35;
   letter-spacing: 0;
-  margin-bottom: 28px;
+  margin-bottom: 24px;
 }
 
 .gear-period {
   display: block;
-  color: var(--muted);
+  color: var(--text-secondary);
 }
 
 .detail-favorite-box {
@@ -321,7 +326,7 @@
   justify-content: center;
   align-items: center;
   gap: 8px;
-  margin-top: 30px;
+  margin-top: 36px;
 }
 .catalog-pager .button {
   min-width: 44px;
@@ -373,12 +378,12 @@
   font-size: clamp(25px, 4vw, 37px);
 }
 .recovery p {
-  color: var(--muted);
+  color: var(--text-secondary);
 }
 .recovery > svg {
   width: 34px;
   height: 34px;
-  color: var(--muted);
+  color: var(--text-secondary);
 }
 .recovery-actions {
   display: flex;
@@ -404,7 +409,7 @@
 .date-fields {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
+  gap: 12px;
   padding-inline: 8px;
   font-size: 14px;
 }
@@ -415,10 +420,10 @@
   font-size: 14px;
 }
 .date-fields .form-field {
-  gap: 5px;
+  gap: 8px;
 }
 .calendar {
-  padding: 8px 5px 0;
+  padding: 12px 5px 0;
 }
 .calendar-heading {
   display: flex;
@@ -446,15 +451,15 @@
 }
 .calendar-week [role="columnheader"] {
   font-size: 14px;
-  color: var(--muted);
-  font-weight: 700;
+  color: var(--text-secondary);
+  font-weight: 500;
 }
 .calendar-week button {
   width: 100%;
   min-height: 44px;
   border: 1px solid transparent;
   border-radius: 10px;
-  font-weight: 700;
+  font-weight: 400;
 }
 .calendar-week button[aria-current="date"] {
   text-decoration: underline;
@@ -467,9 +472,10 @@
   color: var(--navy);
   background: var(--lime);
   border-color: var(--edge);
+  font-weight: 600;
 }
 .calendar-week button[aria-disabled="true"] {
-  color: var(--muted);
+  color: var(--text-secondary);
   text-decoration: line-through;
   cursor: default;
 }
@@ -487,19 +493,19 @@
 
 .date-summary {
   display: grid;
-  gap: 6px;
-  padding: 13px 16px;
-  color: var(--muted);
+  gap: 8px;
+  padding: 16px;
+  color: var(--text-secondary);
   font-size: 14px;
 }
 .dialog-dates .dialog-actions {
   justify-content: space-between;
-  padding: 0 16px max(16px, env(safe-area-inset-bottom));
+  padding: 0 16px max(20px, env(safe-area-inset-bottom));
 }
 .filter-form {
   display: grid;
-  gap: 14px;
-  padding: 0 20px max(24px, env(safe-area-inset-bottom));
+  gap: var(--form-gap);
+  padding: 0 var(--panel-padding) max(24px, env(safe-area-inset-bottom));
 }
 .filter-prices {
   display: grid;
@@ -512,7 +518,7 @@
   min-height: 44px;
   align-items: center;
   gap: 10px;
-  font-weight: 700;
+  font-weight: 500;
 }
 .check-field input {
   width: 20px;
@@ -524,7 +530,7 @@
 }
 
 .detail {
-  padding-block: 32px 58px;
+  padding-block: 36px 64px;
   overflow-wrap: anywhere;
 }
 .detail-breadcrumb {
@@ -532,8 +538,8 @@
   align-items: center;
   flex-wrap: wrap;
   gap: 10px;
-  margin-bottom: 21px;
-  color: var(--muted);
+  margin-bottom: 24px;
+  color: var(--text-secondary);
 }
 .detail-breadcrumb a {
   display: inline-flex;
@@ -541,7 +547,7 @@
   min-height: 44px;
   gap: 10px;
   color: var(--text);
-  font-weight: 700;
+  font-weight: 500;
 }
 .detail-breadcrumb .desktop-crumb {
   display: none;
@@ -554,7 +560,7 @@
 .detail-facts {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 24px;
+  gap: 32px;
 }
 .detail-gallery {
   min-width: 0;
@@ -583,7 +589,7 @@
   background: var(--navy);
   color: #fff;
   border-radius: 999px;
-  font-weight: 700;
+  font-weight: 500;
   padding: 5px 10px;
   font-size: 14px;
 }
@@ -600,9 +606,9 @@
   gap: 8px;
 }
 .detail-kicker > p {
-  font:
-    700 14px Consolas,
-    monospace;
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.09em;
 }
@@ -610,7 +616,7 @@
   margin-inline: 4px;
 }
 .detail-panel h1 {
-  margin-top: 20px;
+  margin-top: 24px;
   font-size: clamp(32px, 5vw, 44px);
 }
 .detail-panel h1 span {
@@ -622,10 +628,10 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  margin-top: 16px;
-  padding-bottom: 20px;
+  margin-top: 20px;
+  padding-bottom: 24px;
   border-bottom: 1px solid var(--rule);
-  color: var(--muted);
+  color: var(--text-secondary);
 }
 .detail-location p {
   display: flex;
@@ -647,36 +653,39 @@
 }
 .detail-rate strong {
   font-size: 36px;
-  letter-spacing: -0.059em;
+  letter-spacing: -0.04em;
+}
+.detail-rate span {
+  color: var(--text-secondary);
 }
 .detail-estimates,
 .detail-note {
   margin-top: 8px;
-  color: var(--muted);
+  color: var(--text-secondary);
 }
 .detail-favorite {
-  margin-top: 18px;
+  margin-top: 20px;
   min-height: 50px;
 }
 .detail-book {
   min-height: 48px;
 }
 .detail-facts {
-  margin-top: 40px;
-  padding-top: 28px;
+  margin-top: 48px;
+  padding-top: 32px;
   border-top: 1px solid var(--rule);
 }
 .detail-facts h2 {
   font-size: 28px;
 }
 .detail-facts h3 {
-  margin-top: 28px;
+  margin-top: 32px;
   font-size: 24px;
 }
 .detail-facts p {
   max-width: 52ch;
   margin-top: 12px;
-  color: var(--muted);
+  color: var(--text-secondary);
   font-size: 17px;
 }
 .detail-facts .detail-owner {
@@ -684,7 +693,7 @@
   align-items: center;
   gap: 14px;
   color: var(--text);
-  font-weight: 700;
+  font-weight: 500;
 }
 .detail-owner span {
   display: grid;
@@ -698,9 +707,9 @@
 }
 .rental-estimate {
   display: grid;
-  gap: 5px;
-  padding: 16px;
-  margin-top: 22px;
+  gap: 8px;
+  padding: var(--panel-padding);
+  margin-top: 24px;
   background: var(--surface);
   border: 1px solid var(--rule);
   border-radius: 12px;
@@ -773,32 +782,29 @@
 @media (min-width: 768px) {
   .equipment-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    row-gap: 32px;
+    row-gap: 40px;
   }
   .gear-card-photo,
   .gear-card-home .gear-card-photo {
     aspect-ratio: 1.75;
   }
   .gear-card-meta {
-    margin-top: 13px;
+    margin-top: 16px;
   }
   .gear-card h3 {
     font-size: 23px;
-    line-height: 1.18;
+    line-height: 1.22;
   }
   .gear-price,
   .gear-card-home .gear-price {
     font-size: 18px;
-  }
-  .gear-card-home .gear-price span {
-    font-size: 16px;
   }
   .gear-search {
     grid-template-columns: 1.2fr 0.85fr auto;
   }
   .search-field {
     min-height: 44px;
-    padding: 0 12px;
+    padding: 0 16px;
   }
   .search-query {
     border-bottom: 0;
@@ -810,22 +816,16 @@
     min-width: 124px;
   }
   .catalog {
-    padding-top: 36px;
+    padding-top: 44px;
   }
   .catalog-title {
-    margin-bottom: 28px;
+    margin-bottom: 32px;
   }
   .catalog-toolbar {
     margin-top: 24px;
   }
-  .catalog-results {
-    margin-top: 28px;
-  }
-  .catalog-count {
-    margin-bottom: 20px;
-  }
   .catalog-results .equipment-grid {
-    row-gap: 36px;
+    row-gap: 44px;
   }
   .dialog-dates {
     inset: var(--panel-top, 12px) auto auto var(--panel-left, 12px);
@@ -847,7 +847,7 @@
   }
   .detail-facts {
     grid-template-columns: 1fr 1fr;
-    gap: 24px;
+    gap: 32px;
   }
 }
 
@@ -871,15 +871,11 @@
   .equipment-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-  .gear-card-catalog .gear-card-actions,
-  .gear-card-home .gear-card-actions {
-    margin-top: 0;
-  }
   .catalog {
-    padding-block: 44px;
+    padding-block: 48px 64px;
   }
   .catalog-title {
-    margin-bottom: 34px;
+    margin-bottom: 36px;
   }
   .theme-labelled {
     display: inline-flex;
@@ -914,25 +910,16 @@
   .catalog-filter-buttons .button {
     min-height: 44px;
   }
-  .sort-field {
-    position: relative;
-  }
-  .sort-field > span {
-    position: absolute;
-    inset: auto auto 100% 0;
-    font-size: 14px;
-    line-height: 1.25;
-  }
   .sort-field select {
     min-width: 176px;
     min-height: 44px;
   }
   .catalog-results {
-    margin-top: 36px;
+    margin-top: 40px;
   }
   .catalog-pager {
-    margin-top: 14px;
-    gap: 11px;
+    margin-top: 36px;
+    gap: 12px;
   }
   .catalog-pager .button {
     min-width: 48px;
@@ -944,10 +931,10 @@
     transform-origin: top left;
   }
   .detail {
-    padding-block: 24px 52px;
+    padding-block: 32px 64px;
   }
   .detail-breadcrumb {
-    margin-bottom: 20px;
+    margin-bottom: 24px;
   }
   .detail-breadcrumb .desktop-crumb {
     display: inline-flex;
@@ -958,7 +945,7 @@
   .detail-grid,
   .detail-facts {
     grid-template-columns: minmax(0, 700fr) minmax(0, 538fr);
-    gap: 36px;
+    gap: 44px;
   }
   .detail-photo {
     aspect-ratio: 1.3;
@@ -968,7 +955,7 @@
     padding-top: 8px;
   }
   .detail-panel h1 {
-    font-size: 50px;
+    font-size: 48px;
     margin-top: 28px;
   }
   .detail-panel h1 span {
@@ -993,7 +980,6 @@
     font-size: 38px;
   }
   .detail-rate span {
-    color: var(--muted);
     font-size: 18px;
   }
   .detail-estimates {
@@ -1022,8 +1008,8 @@
     order: 6;
   }
   .detail-facts {
-    margin-top: 44px;
-    padding-top: 40px;
+    margin-top: 52px;
+    padding-top: 44px;
   }
   .detail-facts p {
     font-size: 16px;

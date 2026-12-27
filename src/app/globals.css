@@ -7,7 +7,10 @@
   --canvas: #f5f3ed;
   --surface: #fff;
   --text: #0b1523;
-  --muted: #505960;
+  --text-secondary: color-mix(in srgb, var(--text) 70%, transparent);
+  --muted: var(--text-secondary);
+  --text-on-dark: #fff;
+  --text-on-dark-secondary: rgb(255 255 255 / 70%);
   --rule: #c1c6c4;
   --control: #667079;
   --focus: #0b1523;
@@ -20,10 +23,12 @@
   --photo-surface: #e6e3dc;
   --ease: cubic-bezier(0.2, 0, 0, 1);
   --margin: 16px;
-  --gap: 16px;
+  --gap: 20px;
   --display: 46px;
   --heading: 32px;
-  --section-space: 64px;
+  --section-space: 72px;
+  --panel-padding: clamp(18px, 2.25vw, 28px);
+  --form-gap: 20px;
   color-scheme: light;
 }
 
@@ -31,7 +36,6 @@
   --canvas: #0b1523;
   --surface: #172637;
   --text: #f5f3ed;
-  --muted: #c4cbd0;
   --rule: #384758;
   --control: #8fa1b3;
   --focus: #c5f82a;
@@ -46,24 +50,25 @@
 
 @media (min-width: 390px) {
   :root {
-    --margin: 20px;
+    --margin: 24px;
   }
 }
 
 @media (min-width: 768px) {
   :root {
-    --margin: 28px;
-    --gap: 18px;
-    --display: clamp(64px, calc(16px + 6.25vw), 96px);
+    --margin: 36px;
+    --gap: 24px;
+    --display: clamp(64px, calc(16px + 6.25vw), 92px);
     --heading: clamp(36px, calc(24px + 1.5625vw), 44px);
-    --section-space: 72px;
+    --section-space: 80px;
   }
 }
 
 @media (min-width: 1280px) {
   :root {
-    --margin: 48px;
-    --section-space: 92px;
+    --margin: 56px;
+    --gap: 28px;
+    --section-space: 96px;
   }
 }
 
@@ -75,9 +80,9 @@ body {
   min-width: 0;
   background: var(--canvas);
   color: var(--text);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "Inter Variable", "Segoe UI", Arial, sans-serif;
   font-size: 16px;
-  line-height: 1.5;
+  line-height: 1.55;
 }
 
 body:has(dialog[open]) {
@@ -118,10 +123,15 @@ h1,
 h2,
 h3 {
   margin: 0;
-  font-weight: 700;
-  line-height: 1.11;
-  letter-spacing: -0.059em;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.035em;
   overflow-wrap: anywhere;
+}
+
+strong,
+b {
+  font-weight: 600;
 }
 
 p,
@@ -145,7 +155,7 @@ svg.lucide {
 .fixed-dark {
   --focus: #c5f82a;
   --edge: #c5f82a;
-  color: #fff;
+  color: var(--text-on-dark);
 }
 
 .skip-link {
@@ -157,7 +167,7 @@ svg.lucide {
   color: var(--navy);
   border-radius: 10px;
   padding: 12px 16px;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .skip-link:focus {
@@ -172,7 +182,7 @@ svg.lucide {
   justify-content: center;
   gap: 10px;
   min-height: 44px;
-  font-weight: 700;
+  font-weight: 500;
   text-align: center;
   transition:
     transform 100ms var(--ease),
@@ -181,7 +191,7 @@ svg.lucide {
 }
 
 .button {
-  padding: 9px 18px;
+  padding: 9px 16px;
   border: 1px solid transparent;
   border-radius: 12px;
 }
@@ -195,6 +205,7 @@ svg.lucide {
   background: var(--lime);
   border-color: var(--edge);
   color: var(--navy);
+  font-weight: 600;
 }
 
 .button-secondary {
@@ -258,7 +269,7 @@ svg.lucide {
   min-height: 68px;
   align-items: center;
   justify-content: space-between;
-  gap: 6px;
+  gap: 8px;
 }
 
 .site-header-photo .header-inner {
@@ -270,10 +281,10 @@ svg.lucide {
   align-items: center;
   gap: 8px;
   min-height: 44px;
-  color: #fff;
+  color: var(--text-on-dark);
   font-size: 24px;
   font-weight: 700;
-  letter-spacing: -0.059em;
+  letter-spacing: -0.045em;
   line-height: 1;
 }
 
@@ -312,8 +323,8 @@ svg.lucide {
 
 .mobile-links {
   display: grid;
-  gap: 4px;
-  padding: 0 20px max(24px, env(safe-area-inset-bottom));
+  gap: 8px;
+  padding: 0 var(--panel-padding) max(24px, env(safe-area-inset-bottom));
 }
 
 .mobile-links a {
@@ -322,7 +333,7 @@ svg.lucide {
   align-items: center;
   padding-inline: 12px;
   border-radius: 10px;
-  font-weight: 700;
+  font-weight: 500;
 }
 
 .mobile-links a[aria-current="page"] {
@@ -345,8 +356,8 @@ svg.lucide {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: start;
-  gap: 24px;
-  padding-block: 56px;
+  gap: 32px;
+  padding-block: 64px;
 }
 
 .footer-wordmark {
@@ -354,8 +365,8 @@ svg.lucide {
   width: fit-content;
   color: var(--lime);
   font-size: clamp(68px, 15.5vw, 223px);
-  font-weight: 700;
-  letter-spacing: -0.059em;
+  font-weight: 650;
+  letter-spacing: -0.055em;
   line-height: 0.9;
 }
 
@@ -363,13 +374,15 @@ svg.lucide {
   grid-row: 2;
   display: grid;
   justify-items: start;
+  gap: 4px;
 }
 
 .footer-inner nav a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  font-weight: 700;
+  color: var(--text-on-dark-secondary);
+  font-weight: 500;
 }
 
 .back-top {
@@ -385,7 +398,7 @@ svg.lucide {
   }
   .footer-inner {
     grid-template-columns: minmax(0, 1fr) auto auto;
-    padding-block: 56px;
+    padding-block: 64px;
   }
   .footer-inner nav {
     grid-row: 1;
@@ -415,7 +428,7 @@ svg.lucide {
   .desktop-nav {
     display: flex;
     align-items: center;
-    gap: 34px;
+    gap: 36px;
     white-space: nowrap;
   }
   .desktop-nav a,
@@ -424,8 +437,14 @@ svg.lucide {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
-    font-weight: 700;
-    letter-spacing: -0.3px;
+    color: var(--text-on-dark-secondary);
+    font-weight: 500;
+  }
+  .site-header-photo .desktop-nav a,
+  .site-header-photo .header-login,
+  .desktop-nav a[aria-current="page"],
+  .header-login[aria-current="page"] {
+    color: var(--text-on-dark);
   }
   .desktop-nav a[aria-current="page"]::after,
   .header-login[aria-current="page"]::after {
@@ -452,9 +471,9 @@ svg.lucide {
   }
   .footer-inner {
     grid-template-columns: minmax(0, 1fr) 168px 44px;
-    gap: 24px;
+    gap: 32px;
     min-height: 300px;
-    padding-block: 64px;
+    padding-block: 72px;
   }
   .footer-wordmark {
     margin-left: -7px;
@@ -502,8 +521,8 @@ svg.lucide {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  padding: 16px 20px 12px;
+  gap: 12px;
+  padding: 16px var(--panel-padding);
 }
 
 .dialog-heading h2 {
@@ -529,8 +548,8 @@ svg.lucide {
   display: grid;
   min-width: 0;
   align-content: start;
-  gap: 6px;
-  font-weight: 700;
+  gap: 8px;
+  font-weight: 500;
 }
 
 .form-field input,
@@ -544,8 +563,14 @@ svg.lucide {
   border-radius: 10px;
   background: var(--surface);
   color: var(--text);
-  padding: 9px 12px;
+  padding: 10px 14px;
   font-weight: 400;
+}
+
+.form-field :is(input, textarea)::placeholder,
+.account-form input::placeholder {
+  color: var(--text-secondary);
+  opacity: 1;
 }
 
 .form-field :is(input, select, textarea)[aria-invalid="true"] {
@@ -557,7 +582,7 @@ svg.lucide {
 }
 .field-error {
   color: var(--error);
-  font-weight: 700;
+  font-weight: 500;
 }
 .wide-text {
   display: none;
@@ -615,7 +640,7 @@ svg.lucide {
 .account-main {
   display: flex;
   justify-content: center;
-  padding: 56px var(--margin) 80px;
+  padding: 64px var(--margin) 88px;
 }
 
 .account-content {
@@ -625,8 +650,8 @@ svg.lucide {
   font-size: clamp(36px, 5vw, 47px);
 }
 .account-content > p {
-  margin-top: 16px;
-  color: var(--muted);
+  margin-top: 20px;
+  color: var(--text-secondary);
   font-size: 18px;
 }
 .account-unavailable {
@@ -639,7 +664,7 @@ svg.lucide {
   letter-spacing: -0.035em;
 }
 .account-unavailable p {
-  color: var(--muted);
+  color: var(--text-secondary);
   margin-top: 8px;
 }
 .account-unavailable a {
@@ -651,7 +676,7 @@ svg.lucide {
   align-items: center;
   min-height: 44px;
   color: var(--text);
-  font-weight: 700;
+  font-weight: 500;
   text-decoration: underline;
   text-underline-offset: 4px;
 }
@@ -673,8 +698,9 @@ svg.lucide {
   .account-tagline strong {
     display: block;
     font-size: clamp(44px, 4.4vw, 64px);
-    letter-spacing: -0.059em;
-    line-height: 1.025;
+    font-weight: 650;
+    letter-spacing: -0.045em;
+    line-height: 1.05;
   }
   .account-tagline strong span {
     display: block;
@@ -699,7 +725,7 @@ svg.lucide {
 }
 
 .account-controls {
-  margin-top: 24px;
+  margin-top: 32px;
 }
 
 .account-google,
@@ -711,8 +737,8 @@ svg.lucide {
   display: flex;
   align-items: center;
   gap: 12px;
-  margin-block: 16px;
-  color: var(--muted);
+  margin-block: 20px;
+  color: var(--text-secondary);
   font-size: 14px;
 }
 
@@ -726,11 +752,11 @@ svg.lucide {
 
 .account-form {
   display: grid;
-  gap: 8px;
+  gap: 10px;
 }
 
 .account-form label {
-  font-weight: 700;
+  font-weight: 500;
 }
 
 .account-form input {
@@ -743,11 +769,11 @@ svg.lucide {
 }
 
 .account-form input + label {
-  margin-top: 6px;
+  margin-top: 10px;
 }
 
 .account-form #password-help {
-  color: var(--muted);
+  color: var(--text-secondary);
   font-size: 14px;
 }
 
@@ -756,7 +782,7 @@ svg.lucide {
 }
 
 .account-form .button {
-  margin-top: 8px;
+  margin-top: 12px;
 }
 
 .account-notice {
@@ -772,7 +798,7 @@ svg.lucide {
   border-radius: 12px;
   background: var(--success-bg);
   color: var(--success);
-  font-weight: 700;
+  font-weight: 500;
 }
 
 .account-role {
@@ -784,7 +810,7 @@ svg.lucide {
   border: 1px solid currentColor;
   border-radius: 999px;
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 500;
 }
 
 .mobile-links .account-role {
@@ -793,7 +819,7 @@ svg.lucide {
 
 .logout-link {
   min-height: 44px;
-  font-weight: 700;
+  font-weight: 500;
   text-align: left;
 }
 
@@ -808,7 +834,7 @@ svg.lucide {
 
 .logout-error {
   color: var(--error);
-  font-weight: 700;
+  font-weight: 500;
 }
 
 .header-actions:has(.logout-error) {
