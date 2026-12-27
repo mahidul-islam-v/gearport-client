@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname, useRouter } from "next/navigation";
-import { useRef, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 
 import { RecordConfirmation } from "@/components/marketplace/record-confirmation";
 import {
@@ -27,10 +27,32 @@ export function WorkspaceRecordAction({
 }) {
   const [open, setOpen] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
+  const favoriteRemoved = useRef(false);
   const announce = useWorkspaceFeedback();
   const currentPath = usePathname();
   const router = useRouter();
-  const removal = kind === "remove" || kind === "delete";
+  const restoreFavoriteFocus = useCallback(() => {
+    if (
+      !favoriteRemoved.current ||
+      trigger.current ||
+      window.location.pathname !== currentPath
+    )
+      return;
+    favoriteRemoved.current = false;
+    document
+      .getElementById("dashboard-heading")
+      ?.focus({ preventScroll: true });
+  }, [currentPath]);
+  const setTrigger = useCallback(
+    (button: HTMLButtonElement | null) => {
+      trigger.current = button;
+      if (!button && favoriteRemoved.current) {
+        // Wait for the commit to remove the row and close its modal.
+        queueMicrotask(restoreFavoriteFocus);
+      }
+    },
+    [restoreFavoriteFocus],
+  );
   const label = {
     remove: "Remove",
     delete: "Delete",
@@ -64,7 +86,10 @@ export function WorkspaceRecordAction({
   function complete() {
     if (back) router.push(back);
     announce(success, back ?? currentPath);
-    if (removal)
+    if (kind === "remove") {
+      favoriteRemoved.current = true;
+      restoreFavoriteFocus();
+    } else if (kind === "delete")
       requestAnimationFrame(() =>
         document
           .getElementById("dashboard-heading")
@@ -75,7 +100,7 @@ export function WorkspaceRecordAction({
   return (
     <>
       <button
-        ref={trigger}
+        ref={kind === "remove" ? setTrigger : trigger}
         className={`button ${kind === "approve" ? "button-primary" : "button-secondary"}`}
         type="button"
         aria-label={`${label} ${record.name}`}
