@@ -52,26 +52,18 @@
 
 @media (min-width: 768px) {
   :root {
-    --margin: 32px;
-    --gap: 20px;
-    --display: 80px;
-    --heading: 44px;
-    --section-space: 88px;
+    --margin: 28px;
+    --gap: 18px;
+    --display: clamp(64px, calc(16px + 6.25vw), 96px);
+    --heading: clamp(36px, calc(24px + 1.5625vw), 44px);
+    --section-space: 72px;
   }
 }
 
 @media (min-width: 1280px) {
   :root {
-    --margin: 64px;
-    --display: 119px;
-    --heading: 54px;
-    --section-space: 120px;
-  }
-}
-
-@media (min-width: 1440px) {
-  :root {
-    --margin: 76px;
+    --margin: 48px;
+    --section-space: 92px;
   }
 }
 
@@ -146,7 +138,7 @@ svg.lucide {
 }
 
 .wrap {
-  width: min(calc(100% - 2 * var(--margin)), 1288px);
+  width: min(calc(100% - 2 * var(--margin)), 1200px);
   margin-inline: auto;
 }
 
@@ -388,19 +380,12 @@ svg.lucide {
 
 @media (min-width: 768px) {
   .header-inner {
-    min-height: 76px;
-    gap: 18px;
-  }
-  .wordmark {
-    font-size: 32px;
-  }
-  .wordmark svg {
-    width: 32px;
-    height: 32px;
+    min-height: 64px;
+    gap: 14px;
   }
   .footer-inner {
     grid-template-columns: minmax(0, 1fr) auto auto;
-    padding-block: 72px;
+    padding-block: 56px;
   }
   .footer-inner nav {
     grid-row: 1;
@@ -408,6 +393,7 @@ svg.lucide {
   }
   .footer-wordmark {
     grid-column: 1;
+    font-size: clamp(80px, 12.4vw, 178px);
   }
   .back-top {
     grid-column: 3;
@@ -419,25 +405,17 @@ svg.lucide {
   .header-inner {
     display: grid;
     grid-template-columns: 30% minmax(0, 1fr) auto;
-    min-height: 92px;
+    min-height: 72px;
     gap: 0;
-  }
-  .site-header-photo .header-inner {
-    min-height: 95px;
   }
   .wordmark {
     width: fit-content;
-    font-size: 34px;
-    gap: 9px;
-  }
-  .wordmark svg {
-    width: 34px;
-    height: 34px;
+    font-size: 28px;
   }
   .desktop-nav {
     display: flex;
     align-items: center;
-    gap: 45px;
+    gap: 34px;
     white-space: nowrap;
   }
   .desktop-nav a,
@@ -446,7 +424,6 @@ svg.lucide {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
-    font-size: 17px;
     font-weight: 700;
     letter-spacing: -0.3px;
   }
@@ -459,7 +436,7 @@ svg.lucide {
     background: var(--lime);
   }
   .header-actions {
-    gap: 24px;
+    gap: 16px;
   }
   .header-actions .desktop-account {
     display: inline-flex;
@@ -468,27 +445,22 @@ svg.lucide {
     display: none;
   }
   .header-register {
-    width: 150px;
-    min-height: 54px;
+    min-width: 120px;
   }
   .site-header-photo .header-register {
     border-radius: 999px;
-    min-height: 50px;
   }
   .footer-inner {
-    grid-template-columns: minmax(0, 1fr) 210px 44px;
-    gap: 32px;
-    min-height: 376px;
-    padding-block: 89px 82px;
+    grid-template-columns: minmax(0, 1fr) 168px 44px;
+    gap: 24px;
+    min-height: 300px;
+    padding-block: 64px;
   }
   .footer-wordmark {
     margin-left: -7px;
   }
   .footer-inner nav {
     padding-top: 12px;
-  }
-  .footer-inner nav a {
-    font-size: 18px;
   }
   .back-top {
     margin-top: 8px;
@@ -690,17 +662,17 @@ svg.lucide {
     grid-template-columns: 1fr 1.07fr;
   }
   .account-brand {
-    padding: 38px 60px;
+    padding: 28px var(--margin);
   }
   .account-tagline {
     position: absolute;
     display: block;
     z-index: 1;
-    inset: auto 55px 64px;
+    inset: auto var(--margin) 48px;
   }
   .account-tagline strong {
     display: block;
-    font-size: clamp(52px, 5.4vw, 78px);
+    font-size: clamp(44px, 4.4vw, 64px);
     letter-spacing: -0.059em;
     line-height: 1.025;
   }
@@ -709,11 +681,20 @@ svg.lucide {
     color: var(--lime);
   }
   .account-tagline p {
-    margin-top: 28px;
-    font-size: 21px;
+    margin-top: 20px;
+    font-size: 18px;
   }
   .account-main {
-    padding-top: clamp(100px, 11vw, 164px);
+    padding-top: clamp(80px, 8.5vw, 132px);
+  }
+  .account-content {
+    width: min(100%, 440px);
+  }
+  .account-content h1 {
+    font-size: 40px;
+  }
+  .account-content > p {
+    font-size: 16px;
   }
 }
 

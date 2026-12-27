@@ -547,6 +547,15 @@ a.overview-metric:hover,
 }
 
 @media (min-width: 768px) {
+  .dashboard-account {
+    margin-bottom: 20px;
+  }
+
+  .dashboard-panel {
+    margin-top: 20px;
+    padding: 16px;
+  }
+
   .listing-field-pair {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -577,18 +586,18 @@ a.overview-metric:hover,
 @media (min-width: 1280px) {
   .dashboard-layout {
     display: grid;
-    grid-template-columns: 248px minmax(0, 1fr);
+    grid-template-columns: 208px minmax(0, 1fr);
   }
 
   .dashboard-rail {
     display: block;
-    padding: 28px 22px;
+    padding: 24px 18px;
   }
 
   .dashboard-nav {
     display: flex;
     flex-direction: column;
-    margin-top: 32px;
+    margin-top: 24px;
   }
 
   .dashboard-menu-toggle,
@@ -620,7 +629,7 @@ a.overview-metric:hover,
   .workspace-table th,
   .workspace-table td {
     border-bottom: 1px solid var(--rule);
-    padding: 12px 8px;
+    padding: 10px 8px;
   }
 
   .workspace-table th {

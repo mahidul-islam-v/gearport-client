@@ -773,16 +773,32 @@
 @media (min-width: 768px) {
   .equipment-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 32px;
+  }
+  .gear-card-photo,
+  .gear-card-home .gear-card-photo {
+    aspect-ratio: 1.75;
+  }
+  .gear-card-meta {
+    margin-top: 13px;
+  }
+  .gear-card h3 {
+    font-size: 23px;
+    line-height: 1.18;
+  }
+  .gear-price,
+  .gear-card-home .gear-price {
+    font-size: 18px;
+  }
+  .gear-card-home .gear-price span {
+    font-size: 16px;
   }
   .gear-search {
     grid-template-columns: 1.2fr 0.85fr auto;
-    gap: 0;
-    padding: 11px;
   }
   .search-field {
-    min-height: 54px;
-    padding: 0 14px;
-    gap: 15px;
+    min-height: 44px;
+    padding: 0 12px;
   }
   .search-query {
     border-bottom: 0;
@@ -790,14 +806,26 @@
   }
   .search-submit {
     margin-top: 0;
-    min-height: 60px;
-    min-width: 154px;
+    min-height: 48px;
+    min-width: 124px;
   }
   .catalog {
-    padding-top: 48px;
+    padding-top: 36px;
+  }
+  .catalog-title {
+    margin-bottom: 28px;
+  }
+  .catalog-toolbar {
+    margin-top: 24px;
   }
   .catalog-results {
-    margin-top: 36px;
+    margin-top: 28px;
+  }
+  .catalog-count {
+    margin-bottom: 20px;
+  }
+  .catalog-results .equipment-grid {
+    row-gap: 36px;
   }
   .dialog-dates {
     inset: var(--panel-top, 12px) auto auto var(--panel-left, 12px);
@@ -812,105 +840,66 @@
     padding-inline: 12px;
   }
   .detail {
-    padding-top: 52px;
+    padding-top: 40px;
   }
   .detail-photo {
     aspect-ratio: 1.676;
   }
   .detail-facts {
     grid-template-columns: 1fr 1fr;
-    gap: 30px;
+    gap: 24px;
   }
 }
 
 @media (min-width: 1280px) {
   .gear-search-home {
-    min-height: 90px;
     grid-template-columns: 373fr 299fr 187fr;
-    padding: 11px 12px;
   }
-  .gear-search-home .search-field {
-    min-height: 50px;
-    gap: 24px;
-    padding-left: 22px;
-    font-size: 20px;
-  }
-  .gear-search-home .search-location {
-    padding-left: 29px;
-    gap: 20px;
-  }
-  .gear-search-home .search-field svg {
-    width: 24px;
-    height: 24px;
-  }
-  .gear-search-home .search-submit {
-    min-height: 68px;
-    font-size: 20px;
+  .gear-search-home .search-field,
+  .gear-search-catalog .search-field {
     gap: 16px;
-    letter-spacing: -0.5px;
+    padding-inline: 16px;
+  }
+  .gear-search-home .search-location,
+  .gear-search-catalog .search-location {
+    padding-inline-start: 20px;
+  }
+  .gear-search-catalog .search-submit,
+  .gear-search-home .search-submit {
+    min-height: 52px;
   }
   .equipment-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-  .gear-card-meta {
-    font-size: 16px;
-  }
-  .gear-card-catalog .gear-card-photo {
-    aspect-ratio: 416 / 276;
-  }
-  .gear-card-catalog .gear-card-actions {
-    margin-top: 0;
-  }
+  .gear-card-catalog .gear-card-actions,
   .gear-card-home .gear-card-actions {
     margin-top: 0;
   }
-  .gear-card-home .gear-card-actions .text-link {
-    gap: 22px;
-  }
   .catalog {
-    padding-block: 62px 52px;
+    padding-block: 44px;
   }
   .catalog-title {
-    margin-bottom: 52px;
+    margin-bottom: 34px;
   }
   .theme-labelled {
     display: inline-flex;
-    width: 212px;
-    min-height: 54px;
+    min-width: 168px;
   }
   body:has(.catalog) .site-header .theme-icon {
     display: none;
   }
   .gear-search-catalog {
-    grid-template-columns: 1.86fr 0.96fr 1.03fr 198px;
-    min-height: 84px;
-    padding: 11px 14px;
-  }
-  .gear-search-catalog .search-submit {
-    min-height: 56px;
-  }
-  .gear-search-catalog .search-field {
-    min-height: 50px;
-    gap: 20px;
-    padding-left: 23px;
-    font-size: 19px;
-  }
-  .gear-search-catalog .search-location {
-    padding-left: 28px;
+    grid-template-columns: 1.86fr 0.96fr 1.03fr 160px;
   }
   .catalog-dates-wide {
     display: inline-flex;
-    min-height: 50px;
+    min-height: 44px;
     align-items: center;
-    gap: 17px;
-    padding: 0 26px;
+    gap: 14px;
+    padding: 0 20px;
     border-left: 1px solid var(--rule);
     text-align: start;
     color: var(--text);
-    font-size: 19px;
-  }
-  .catalog-toolbar {
-    margin-top: 33px;
   }
   .catalog-filter-buttons .catalog-dates-compact,
   .catalog-filter-buttons .all-filters {
@@ -918,9 +907,12 @@
   }
   .named-filter {
     display: inline-flex;
-    min-width: 174px;
+    min-width: 140px;
     justify-content: space-between;
-    padding-inline: 20px;
+    padding-inline: 14px;
+  }
+  .catalog-filter-buttons .button {
+    min-height: 44px;
   }
   .sort-field {
     position: relative;
@@ -932,17 +924,11 @@
     line-height: 1.25;
   }
   .sort-field select {
-    min-width: 220px;
+    min-width: 176px;
+    min-height: 44px;
   }
   .catalog-results {
-    margin-top: 52px;
-  }
-  .catalog-count {
-    font-size: 17px;
-    margin-bottom: 28px;
-  }
-  .catalog-results .equipment-grid {
-    row-gap: 49px;
+    margin-top: 36px;
   }
   .catalog-pager {
     margin-top: 14px;
@@ -958,10 +944,10 @@
     transform-origin: top left;
   }
   .detail {
-    padding-block: 30px 66px;
+    padding-block: 24px 52px;
   }
   .detail-breadcrumb {
-    margin-bottom: 27px;
+    margin-bottom: 20px;
   }
   .detail-breadcrumb .desktop-crumb {
     display: inline-flex;
@@ -972,83 +958,79 @@
   .detail-grid,
   .detail-facts {
     grid-template-columns: minmax(0, 700fr) minmax(0, 538fr);
-    gap: 50px;
+    gap: 36px;
   }
   .detail-photo {
-    aspect-ratio: 700 / 660;
+    aspect-ratio: 1.3;
   }
   .detail-panel {
     align-self: start;
     padding-top: 8px;
   }
   .detail-panel h1 {
-    font-size: 64px;
-    margin-top: 36px;
+    font-size: 50px;
+    margin-top: 28px;
   }
   .detail-panel h1 span {
     display: block;
-    font-size: 42px;
+    font-size: 34px;
     margin-top: 4px;
   }
   .detail-location {
-    margin-top: 31px;
-    padding-bottom: 33px;
-    font-size: 19px;
+    margin-top: 24px;
+    padding-bottom: 24px;
+    font-size: 16px;
   }
   .detail-location svg {
-    width: 24px;
-    height: 24px;
+    width: 20px;
+    height: 20px;
   }
   .detail-rate {
-    margin-top: 26px;
+    margin-top: 20px;
     order: 1;
   }
   .detail-rate strong {
-    font-size: 46px;
+    font-size: 38px;
   }
   .detail-rate span {
     color: var(--muted);
-    font-size: 23px;
+    font-size: 18px;
   }
   .detail-estimates {
-    margin-top: 18px;
+    margin-top: 14px;
     order: 2;
-    font-size: 17px;
-    line-height: 29px;
+    font-size: 16px;
+    line-height: 1.5;
   }
   .detail-book {
-    margin-top: 39px;
-    min-height: 64px;
+    margin-top: 28px;
+    min-height: 52px;
     order: 3;
   }
   .detail-favorite {
-    min-height: 58px;
-    margin-top: 16px;
+    min-height: 48px;
+    margin-top: 12px;
     order: 4;
   }
   .detail-note,
   .detail-panel > .field-error {
     order: 5;
-    margin-top: 18px;
-    font-size: 17px;
+    margin-top: 14px;
+    font-size: 16px;
   }
   .rental-estimate {
     order: 6;
   }
   .detail-facts {
-    margin-top: 59px;
-    padding-top: 49px;
-  }
-  .detail-facts h2 {
-    font-size: 34px;
+    margin-top: 44px;
+    padding-top: 40px;
   }
   .detail-facts p {
-    font-size: 19px;
-    margin-top: 21px;
+    font-size: 16px;
+    margin-top: 16px;
   }
   .detail-facts h3 {
-    margin-top: 48px;
-    font-size: 26px;
+    margin-top: 36px;
   }
 }
 
