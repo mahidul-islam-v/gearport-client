@@ -2,7 +2,7 @@
 
 **[Visit GearPort](https://gearport-client.vercel.app/)**
 
-[![GearPort homepage showing the equipment rental marketplace](docs/gearport-home.png)](https://gearport-client.vercel.app/)
+[![GearPort homepage showing the equipment rental marketplace](docs/gearport-hero.png)](https://gearport-client.vercel.app/)
 
 `gearport-client` is the Next.js web app for GearPort, an equipment rental marketplace for Bangladesh. It works with the [GearPort Server](https://github.com/mahidul-islam-v/gearport-server) Express API.
 
